@@ -58,6 +58,9 @@ main{height:100%;display:grid;grid-template:auto auto minmax(0,1fr) auto auto/mi
 #sq button{min-height:0;border-radius:0;padding:0;position:relative;background:var(--l);touch-action:none;color:var(--cl)}
 #sq button.d{background:var(--d);color:var(--cd)}main.nc #sq i{display:none}main.nd #sq .to::after{display:none}
 #sq .last{background:color-mix(in srgb,#ffee2e 55%,var(--l))}#sq .d.last{background:color-mix(in srgb,#ffee2e 55%,var(--d))}#sq .sel,#sq .over{background:var(--hi)!important}#sq .bad{background:#f0506e!important}
+#sq .chk{background:radial-gradient(circle,#ff2a2a 30%,#e22222 65%,#b81414)!important}#sq .atk{box-shadow:inset 0 0 0 4px #e22222}
+#ckb{position:absolute;left:50%;top:50%;z-index:6;transform:translate(-50%,-50%);background:#d91f1f;color:#fff;font:700 34px/1 Gabarito,Figtree,sans-serif;padding:14px 26px;border-radius:16px;box-shadow:0 6px 24px #000a;pointer-events:none;animation:ckb 1.3s ease-out both}#ckb[hidden]{display:none}@keyframes ckb{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}12%,70%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}
+#msg.alarm b.t{color:#fff;background:#d91f1f;border-radius:8px;padding:2px 9px;font-size:19px;margin-bottom:2px;width:max-content;max-width:100%}main.g #msg.alarm{padding-top:8px}#msg.alarm p{font-size:15.5px;line-height:1.35}
 #sq .to::after{content:"";position:absolute;inset:32%;border-radius:50%;background:#23142b66}
 #sq .to.occ::after{inset:4%;background:none;border:5px solid #23142b66}
 #sq i{position:absolute;font:600 13px/1 Figtree,sans-serif;pointer-events:none}#sq .r{left:2px;top:2px}#sq .f{right:2px;bottom:1px}
@@ -76,7 +79,7 @@ main{height:100%;display:grid;grid-template:auto auto minmax(0,1fr) auto auto/mi
 <main>
 <div id="top"><button id="bar" aria-haspopup="dialog"><span><b></b><small></small></span><i>Cambia</i></button><button id="cog" aria-label="Impostazioni" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg></button></div>
 <div id="msg" aria-live="polite"><b class="t"></b><p></p></div>
-<div id="wrap"><div class="pl" id="rowT"></div><div id="board" role="group" aria-label="Scacchiera"><div id="sq"></div><div id="pcs"></div><svg id="arr" viewBox="0 0 8 8" aria-hidden="true"></svg><div id="pg"><i></i><b></b></div><span id="bdg" class="bd" hidden></span><div id="promo" role="group" aria-label="Promozione" hidden></div></div><div class="pl" id="rowB"></div></div>
+<div id="wrap"><div class="pl" id="rowT"></div><div id="board" role="group" aria-label="Scacchiera"><div id="sq"></div><div id="pcs"></div><svg id="arr" viewBox="0 0 8 8" aria-hidden="true"></svg><div id="pg"><i></i><b></b></div><span id="bdg" class="bd" hidden></span><div id="ckb" hidden>Scacco!</div><div id="promo" role="group" aria-label="Promozione" hidden></div></div><div class="pl" id="rowB"></div></div>
 <div id="act"><button id="prev" aria-label="Mossa precedente">◀&#xFE0E;</button><button id="next" aria-label="Mossa successiva">▶&#xFE0E;</button><button id="hint">Aiuto</button><button id="redo">Da capo</button><button id="go"></button></div>
 <div id="gact"></div>
 <nav id="tabs" aria-label="Modalità"></nav>
@@ -111,7 +114,7 @@ main.g #msg{height:86px;padding-top:10px}main.rv #msg{height:100px}
 .ck{font:700 17px/26px Figtree,sans-serif;font-variant-numeric:tabular-nums;background:#ffffff24;border-radius:7px;padding:0 8px;flex:none}.pl .cp~.ck,.pl em~.ck{margin-left:0}.pl .ck{margin-left:auto}.pl.on .ck{background:#fff;color:#1c1b1a}.pl .ck.low{background:#c81f3a;color:#fff}main.n{--pr:72px}main.n .pl{height:36px}
 #nb p{margin:0}.ng{background:var(--sel);border-radius:10px;padding:10px 12px}.lk{min-height:32px;padding:0 4px;font-size:13px;text-decoration:underline}.fr{display:flex;gap:8px}.fr input{flex:1;min-height:50px;font:400 17px Figtree,sans-serif;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}.fr button,.ch button{background:var(--sel);border-radius:12px;padding:0 16px}
 .ch{display:flex;gap:8px;align-items:center;padding:10px;border:2px solid var(--hi);border-radius:14px}.ch span{flex:1}.ch small{color:var(--mut)}.hunt{display:flex;gap:14px;align-items:center;font-size:19px;padding:24px 0}.hunt i{width:26px;height:26px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--d);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
-.bk{display:flex;gap:8px}.bk button{flex:1;background:var(--sel);border-radius:12px;min-height:50px}
+#lib{width:100%;min-height:50px;background:var(--sel);border-radius:12px}.bk{display:flex;gap:8px}.bk button{flex:1;background:var(--sel);border-radius:12px;min-height:50px}
 #gact{grid-area:act;display:none;gap:8px;padding:15px 12px 8px}#gact button{flex:1;min-height:56px;border-radius:14px;background:#ffffff1c;font-size:16px;padding:0 4px}#gact .nv{flex:0 0 50px}#gact .hi{background:var(--hi);color:#23142b}#gact button:active{opacity:.7}
 main.g #act{display:none}main.g #gact{display:flex}main.g #pg{display:none}
 main.rv #pg{display:block;height:20px;bottom:-20px;background:#2b2030;border-block:1px solid var(--d)}main.rv #pg i{background:#fff}main.g #gact{padding-top:8px}
@@ -136,7 +139,7 @@ footer{color:var(--mut);font-size:13px;padding-top:16px}footer a{color:inherit}
 </style>
 <dialog id="sheet" aria-labelledby="st"><div class="hd"><div><h2 id="st">Scegli cosa giocare</h2><button id="shut" style="padding:0 12px">Chiudi</button></div></div><div id="shop"><div id="ops" role="group" aria-label="Apertura"></div><button id="all"></button><div id="list"></div></div></dialog>
 <dialog id="net" aria-labelledby="nh"><div class="hd"><div><h2 id="nh">Gioca online</h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div class="in" id="nb"></div></dialog>
-<dialog id="play" aria-labelledby="yt"><div class="hd"><div><h2 id="yt">Gioca</h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div class="in"><button class="big" id="gonet">Contro persone vere, su Lichess</button><section><h3>Oppure contro un bot</h3><div class="pick" id="pb"></div><p class="nt">Punteggi Elo stimati facendo giocare i bot contro livelli noti di Stockfish. Su chess.com possono risultare diversi.</p></section><section><h3>Apertura</h3><div class="pick two" id="po"></div></section><section id="pcw"><h3>Colore</h3><div class="pick" id="pc"></div></section><section><h3>Ultime partite</h3><div id="old"></div></section></div><div class="ft"><button class="big" id="pgo">Gioca</button></div></dialog>
+<dialog id="play" aria-labelledby="yt"><div class="hd"><div><h2 id="yt">Gioca</h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div class="in"><button class="big" id="gonet">Contro persone vere, su Lichess</button><section><h3>Oppure contro un bot</h3><div class="pick" id="pb"></div><p class="nt">Punteggi Elo stimati facendo giocare i bot contro livelli noti di Stockfish. Su chess.com possono risultare diversi.</p></section><section><h3>Apertura</h3><div class="pick two" id="po"></div></section><section id="pcw"><h3>Colore</h3><div class="pick" id="pc"></div></section><section><h3>Ultime partite</h3><button id="lib">Importa le mie partite da Lichess</button><p class="nt" id="lim" role="status"></p><div id="old"></div></section></div><div class="ft"><button class="big" id="pgo">Gioca</button></div></dialog>
 <dialog id="sum" aria-labelledby="rt"><div class="hd"><div><h2 id="rt"></h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div class="in" id="sb"></div><div class="ft"><button class="alt" id="again">Rigioca</button><button class="big" id="rgo">Rivedi le mosse</button></div></dialog>
 <dialog id="set" aria-labelledby="et"><div class="hd"><div><h2 id="et">Impostazioni</h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div class="in">
 <section><h3>Colori</h3><div class="pick" id="th"></div><div id="cust" hidden><label><input type="color" id="cL"> Case chiare</label><label><input type="color" id="cD"> Case scure</label></div></section>
@@ -225,7 +228,10 @@ function squares(){if(sqFlip===flip())return;sqFlip=flip();let h='';
     h+=`<button data-s="${s}" class="${(x+y)%2?'d':''}" aria-label="${s}">${x?'':`<i class="r">${r}</i>`}${y<7?'':`<i class="f">${s[0]}</i>`}</button>`}
   $('sq').innerHTML=h;for(const e of $('pcs').children)e.style.transition='none'}
 const sqEl=s=>$('sq').querySelector(`[data-s="${s}"]`);
-let men=[];
+let men=[], lastCk='', ckT=0, oops='';
+const under=()=>L.game&&(mode==='game'||mode==='net')&&turn()&&new Chess(L.fens[ply]).isCheck();
+const BY={p:'dal pedone',n:'dal cavallo',b:'dall’alfiere',r:'dalla torre',q:'dalla donna'};
+const ckText=()=>{const c=new Chess(L.fens[ply]),k=c.findPiece({type:'k',color:my()})[0],a=c.attackers(k,my()==='w'?'b':'w');return a.length>1?'Il tuo re è attaccato da due pezzi: devi spostarlo.':`Il tuo re è attaccato ${BY[c.get(a[0]).type]} in ${a[0]}. Spostalo, copriti o cattura il pezzo.`};
 const pc=p=>(pref.set==='staunty'?'#ps-':'#pc-')+p;
 const place=(e,s)=>{const[x,y]=xy(s);e.style.transform=`translate(${x*100}%,${y*100}%)`};
 function pieces(fen){const want=[];fen.split(' ')[0].split('/').forEach((row,i)=>{let f=0;for(const c of row){if(+c)f+=+c;else want.push({p:(c<'a'?'w':'b')+c.toLowerCase(),s:'abcdefgh'[f++]+(8-i)})}});
@@ -242,13 +248,20 @@ function arrow(m){if(!m){$('arr').innerHTML='';return}
 
 const guided=()=>mode==='learn'&&!memo;
 function draw(){squares();pieces(won?won.m.after:L.fens[view]);
-  $('sq').querySelectorAll('button').forEach(e=>e.classList.remove('last','sel','to','occ','bad'));
+  $('sq').querySelectorAll('button').forEach(e=>e.classList.remove('last','sel','to','occ','bad','chk','atk'));
   const l=won?won.m:L.moves[view-1];if(l){sqEl(l.from).classList.add('last');sqEl(l.to).classList.add('last')}
+  // Scacco: re e pezzo attaccante in rosso, avviso e vibrazione quando tocca a te.
+  const shown=won?won.m.after:L.fens[view],K=new Chess(shown),ck=K.isCheck();let mineCk=false;
+  if(ck){const s=K.turn(),k=K.findPiece({type:'k',color:s})[0],a=K.attackers(k,s==='w'?'b':'w');sqEl(k).classList.add('chk');a.forEach(x=>sqEl(x).classList.add('atk'));
+    mineCk=!!L.game&&(mode==='game'||mode==='net')&&view===ply&&s===my()&&!L.res;
+    if(shown!==lastCk&&view===ply&&mode!=='rev'&&!K.isCheckmate()){$('ckb').hidden=true;void $('ckb').offsetWidth;$('ckb').hidden=false;clearTimeout(ckT);ckT=setTimeout(()=>$('ckb').hidden=true,1350);if(mineCk&&pref.vb)try{navigator.vibrate?.([70,50,70])}catch{}}}
+  else $('ckb').hidden=true;
+  if(view===ply)lastCk=shown;
   const live=view===ply&&can(), m=L.moves[ply];
   arrow(L.game?gArrow():live&&(guided()||hinted||miss>1)?m:null);
   if(live&&sel){sqEl(sel).classList.add('sel');for(const t of new Chess(L.fens[ply]).moves({square:sel,verbose:true})){const e=sqEl(t.to);e.classList.add('to');if(t.captured)e.classList.add('occ')}}
   const old=!L.game&&view<ply&&view>0&&L.moves[view-1], tx=L.game?gText():old?[num(view-1)+fig(old.san),old.color===my()?NOTE[old.k]||'':'Mossa avversaria.']:say;
-  $('msg').className=bad&&!old&&!L.game?'bad':'';$('msg').firstChild.innerHTML=(tx[2]?badge(tx[2])+' ':'')+esc(tx[0]);$('msg').lastChild.textContent=tx[1];
+  $('msg').className=bad&&!old&&!L.game?'bad':'';$('msg').firstChild.innerHTML=(tx[2]?badge(tx[2])+' ':'')+esc(tx[0]);$('msg').lastChild.textContent=tx[1];$('msg').classList.toggle('alarm',mineCk);
   $('act').className=(over?'over ':'')+(guided()?'guide':'');
   $('prev').disabled=!view;$('next').disabled=view>=ply;$('hint').disabled=!live;
   document.querySelector('main').className=(L.game?'g'+(mode==='game'?'':mode==='net'?' n':' rv'):'')+(pref.co?'':' nc')+(pref.dt?'':' nd');if(L.game)return gDraw();$('bdg').hidden=true;
@@ -351,11 +364,11 @@ function near(e){const r=$('board').getBoundingClientRect(),q=r.width/8,px=(e.cl
   let best=null,bd=.85;for(const m of goals()){const[x,y]=xy(m.to),d=Math.hypot(x-px,y-py);if(d<bd){bd=d;best=m.to}}return best}
 let drag=null,hov=null;
 const hover=s=>{if(s===hov)return;if(hov)sqEl(hov)?.classList.remove('over');hov=s;if(s)sqEl(s).classList.add('over')};
-function down(s){if(!can())return false;if(view!==ply){view=ply;draw()}
+function down(s){oops='';if(!can())return false;if(view!==ply){view=ply;draw()}
   if(sel){const t=aim(s);if(t){play(sel,t);return false}}
-  const m=men.find(m=>m.s===s);if(m&&m.p[0]===who()){const was=sel===s;if(!was){sel=s;draw()}return{m,was}}
+  const m=men.find(m=>m.s===s);if(m&&m.p[0]===who()){const was=sel===s;if(!was){sel=s;if(under()&&!goals().length)oops='Con questo pezzo non puoi parare lo scacco. Prova con un altro.';draw()}return{m,was}}
   const n=L.moves[ply];if(guided()&&s===n.to){play(n.from,n.to);return false}
-  if(sel){sel=null;draw()}return false}
+  if(sel){sel=null;if(under())oops='Questa mossa non para lo scacco.';draw()}return false}
 $('board').addEventListener('pointerdown',e=>{if(e.button||drag)return;if(over&&L.game&&!rt&&mode!=='why')return;if(over&&!L.game){if(view===ply&&Date.now()-doneAt>700)$('go').click();return}
   const s=at(e),d=s&&down(s);if(d){const r=$('board').getBoundingClientRect();drag={...d,s,x:e.clientX,y:e.clientY,id:e.pointerId,r,touch:e.pointerType!=='mouse'};$('board').setPointerCapture(e.pointerId)}});
 $('board').addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;drag.on=true;drag.m.e.classList.add('drag');$('pcs').append(drag.m.e)}
@@ -364,7 +377,7 @@ $('board').addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)re
   const n=near(e);hover(n)});
 const up=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;hover(null);d.m.e.classList.remove('drag');
   if(!d.on){if(d.was){sel=null;draw()}return}
-  const s=e.type==='pointerup'&&at(e),t=s&&s!==d.s&&(aim(s)||near(e));if(t)play(d.s,t);else{sel=null;draw()}};
+  const s=e.type==='pointerup'&&at(e),t=s&&s!==d.s&&(aim(s)||near(e));if(t)play(d.s,t);else{sel=null;if(under()&&s&&s!==d.s)oops=oops||'Questa mossa non para lo scacco.';draw()}};
 $('board').addEventListener('pointerup',up);$('board').addEventListener('pointercancel',up);
 $('sq').addEventListener('click',e=>{if(e.detail===0){const s=e.target.closest('[data-s]')?.dataset.s;if(over&&!L.game)$('go').click();else if(s)down(s)}});
 
@@ -420,6 +433,7 @@ function gOver(){over=true;busy=false;saveCur();draw();panel();const g=L;setTime
 async function analyse(g){if(g.rv||g.run)return;g.run=true;g.bad='';
   try{await getBook();let n=0;g.ev=await Promise.all(g.fens.map(f=>look(f,1).then(e=>{g.done=++n/g.fens.length;if(L===g&&$('sum').open){const i=$('wait')?.firstChild;if(i)i.style.width=g.done*100+'%'}return e})));
     g.rv=Motore.review(g.fens,g.moves,g.ev,book);
+    const im=games[g.saved];if(im&&!im.ev){im.ev=JSON.parse(JSON.stringify(g.ev));im.acc={};for(const k of['w','b'])if(g.rv.acc[k]!==null)im.acc[k]=g.rv.acc[k];gkeep();pcol?.doc(g.saved).set(im).catch(()=>{})}
     if(!g.saved){const t=Date.now(),id=t.toString(36)+SID;g.saved=id;
       games[id]={t,...(g.net?{who:{n:g.name,e:g.bot.elo},net:g.net.id}:{}),bot:g.bot.id,op:g.oid,side:g.op.side,san:g.moves.map(m=>m.san).join(' '),r:g.res.r,why:g.res.t,help:g.help,ev:g.ev,acc:g.rv.acc};
       for(const k of['w','b'])if(games[id].acc[k]===null)delete games[id].acc[k];
@@ -459,7 +473,7 @@ function gText(){if(mode==='net')return nText();if(mode==='why')return wText();i
   if(note)return note;if(L.res)return[WIN[L.res.r],`Per ${L.res.t}.`];
   if(busy)return !eng.up?['Preparo il motore',`Solo la prima volta: ${Math.round(load*100)}% di 7 MB.`]:[`${L.name} pensa…`,mlast()];
   if(hintM)return['Aiuto',`${fig(hintM.san)} è la mossa consigliata.`];
-  const c=new Chess(L.fens[ply]),d=Motore.mat(c,my());return[c.isCheck()?'Scacco! Tocca a te':'Tocca a te',[mlast(),''].filter(Boolean).join(' ')||'Muovi il primo pezzo.']}
+  const c=new Chess(L.fens[ply]),d=Motore.mat(c,my());if(c.isCheck())return[oops?'Sei sotto scacco':'Scacco! Tocca a te',oops||ckText()];return['Tocca a te',mlast()||'Muovi il primo pezzo.']}
 const mlast=()=>{const i=L.moves.length-1;return i<0?'':`Ultima mossa: ${num(i)}${fig(L.moves[i].san)}.`};
 function bar(e){if(!e)return;$('pg').firstChild.style.transform=`scaleX(${Motore.win(e.c)/100})`;
     const x=$('pg').lastChild,up=e.c>=0,v=Math.abs(e.c)>9000?(Math.abs(e.c)>9999?'#':'M'+Math.ceil((1e4-Math.abs(e.c))/2)):(e.c>0?'+':e.c<0?'−':'')+(Math.abs(e.c)/100).toFixed(1).replace('.',',');x.textContent=v;x.style.cssText=up?'left:0;color:#23142b':'right:0;color:#fff';}
@@ -510,8 +524,8 @@ $('gact').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)retu
 function openPlay(){const P=(i,a,k)=>$(i).innerHTML=a.map(([v,t])=>`<button data-v="${v}" aria-pressed="${cfg[k]===v}">${t}</button>`).join('');
   P('pb',BOTS.map(b=>[b.id,`<svg viewBox="0 0 40 40" aria-hidden="true"><use href="${pc(b.id==='s'?'wk':'b'+b.id)}"/></svg>${b.name}<strong>${b.elo}</strong><small>${b.about}</small>`]),'bot');
   P('po',[['','Libera'],...DATA.filter(o=>!o.extra).map(o=>[o.id,`${o.name}<small>${o.side==='w'?'con il Bianco':'con il Nero'}</small>`])],'op');P('pc',[['w','Bianco'],['b','Nero'],['x','A caso']],'col');$('pcw').hidden=!!cfg.op;
-  const k=Object.keys(games).sort((a,b)=>games[b].t-games[a].t).slice(0,12);
-  $('old').innerHTML=k.length?k.map(i=>{const g=games[i],b=g.who?{name:esc(g.who.n),elo:esc(g.who.e)}:BOTS.find(b=>b.id===g.bot)||BOTS[0],a=g.acc?.[g.side];return`<button data-g="${esc(i)}"><span>${WIN[g.r]||'Patta'} contro ${b.name} (${b.elo})<br><small>${new Date(+g.t).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}, ${g.side==='w'?'Bianco':'Nero'}</small></span><b>${nm(typeof a==='number'?a:null)}</b></button>`}).join(''):'<p style="margin:0;color:var(--mut)">Qui ritrovi le partite finite, con la loro revisione.</p>';
+  const k=Object.keys(games).sort((a,b)=>games[b].t-games[a].t).slice(0,40);
+  $('old').innerHTML=k.length?k.map(i=>{const g=games[i],b=g.who?{name:esc(g.who.n),elo:esc(g.who.e)}:BOTS.find(b=>b.id===g.bot)||BOTS[0],a=g.acc?.[g.side];return`<button data-g="${esc(i)}"><span>${WIN[g.r]||'Patta'} contro ${b.name} (${b.elo})<br><small>${new Date(+g.t).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}, ${g.side==='w'?'Bianco':'Nero'}${g.tc?', '+esc(g.tc):''}</small></span><b>${g.ev?nm(typeof a==='number'?a:null):'Rivedi'}</b></button>`}).join(''):'<p style="margin:0;color:var(--mut)">Qui ritrovi le partite finite, con la loro revisione.</p>';
   if(!$('play').open){$('play').showModal();$('play').querySelector('.in').scrollTop=0;warm()}}
 $('play').onclick=e=>{const b=e.target.closest('button');if(e.target===$('play')||b?.hasAttribute('data-x'))return $('play').close();if(!b)return;
   if(b.dataset.g){$('play').close();return openOld(b.dataset.g)}
@@ -630,7 +644,7 @@ setInterval(()=>{if(!NG||L!==NG||mode!=='net')return;for(const[i,c]of[['T',my()=
 function nText(){const n=L.net,s=t=>Math.max(0,Math.ceil((t-Date.now())/1000));if(note)return note;if(L.res)return[WIN[L.res.r],`Per ${L.res.t}.`];
   if(n.off)return['Connessione persa','Provo a ricollegarmi. L’orologio continua a scorrere.'];if(n.draw)return['Ti offre la patta',`${L.name} propone di finire pari.`];if(n.back)return['Chiede di tornare indietro',`${L.name} vuole annullare l’ultima mossa.`];
   if(n.gone)return['Avversario uscito',s(n.gone)?`Puoi reclamare la vittoria tra ${s(n.gone)} secondi.`:'Ora puoi reclamare la vittoria.'];
-  const c=new Chess(L.fens[ply]),x=[mlast(),n.asked?'Hai offerto la patta.':'',n.exp&&turn()?`Hai ${s(n.exp)} secondi per la prima mossa.`:''].filter(Boolean).join(' ');return[turn()?(c.isCheck()?'Scacco! Tocca a te':'Tocca a te'):`Tocca a ${L.name}`,x||(my()==='w'?'Giochi con il Bianco.':'Giochi con il Nero.')]}
+  const c=new Chess(L.fens[ply]),x=[mlast(),n.asked?'Hai offerto la patta.':'',n.exp&&turn()?`Hai ${s(n.exp)} secondi per la prima mossa.`:''].filter(Boolean).join(' ');if(turn()&&c.isCheck())return[oops?'Sei sotto scacco':'Scacco! Tocca a te',oops||ckText()];return[turn()?'Tocca a te':`Tocca a ${L.name}`,x||(my()==='w'?'Giochi con il Bianco.':'Giochi con il Nero.')]}
 function nButtons(B,nav){const n=L.net;if(over)return nav+(L.dead?B('nnew','Nuova partita','hi'):B('sum','Revisione','hi'));
   if(n.draw)return B('dyes','Accetta patta','hi')+B('dno','Rifiuta');if(n.back)return B('tyes','Accetta','hi')+B('tno','Rifiuta');if(n.gone&&Date.now()>=n.gone)return B('claim','Reclama vittoria','hi')+B('dyes','Patta');
   return nav+(L.moves.length<2?B('abort',sure==='abort'?'Sicuro?':'Annulla partita',sure==='abort'?'hi':''):B('nd',n.asked?'Offerta':sure==='nd'?'Offri?':'Patta',sure==='nd'?'hi':'',!!n.asked)+B('nr',sure==='nr'?'Sicuro?':'Resa',sure==='nr'?'hi':''))}
@@ -642,6 +656,17 @@ addEventListener('beforeunload',e=>{if(NG&&NG.moves.length>1)e.preventDefault()}
 for(const[t,e]of[[document,'visibilitychange'],[window,'online']])t.addEventListener(e,()=>{if(NG&&!document.hidden&&Date.now()-(gst?.last||0)>8000)gst?.kick?.()});
 // All'avvio: ritorno dall'accesso, oppure ripresa di una partita rimasta aperta.
 async function netBoot(){const r=await returned();if(r)openNet();if(!tok)return;try{await whoami();if(r)netUI();const p=await api('/api/account/playing?nb=5');const g=p?.nowPlaying?.find(x=>x.speed!=='correspondence'&&x.variant?.key==='standard');if(g)join(g.gameId)}catch{}}
+
+// ---------- Partite giocate su Lichess (anche blitz, dal sito o dall'app ufficiale) ----------
+async function pull(){const say=x=>{$('lim').textContent=x};if(!tok)return openNet();const b=$('lib');b.disabled=true;say('Scarico le partite…');
+  try{if(!me)await whoami();const r=await fetch(`${API}/api/games/user/${encodeURIComponent(me.id)}?max=40&moves=true&perfType=ultraBullet,bullet,blitz,rapid,classical,correspondence`,{headers:{...auth(),Accept:'application/x-ndjson'}});if(!r.ok)throw await fail(r);
+    const had=new Set(Object.values(games).map(g=>g.net).filter(Boolean));let n=0;
+    for(const l of(await r.text()).split('\n')){if(!l.trim())continue;const g=JSON.parse(l);if(g.variant!=='standard'||g.initialFen||had.has(g.id)||['aborted','noStart','created','started'].includes(g.status)||(g.moves||'').split(' ').length<4)continue;
+      const w=g.players.white.user?.id===me.id,o=g.players[w?'black':'white'],side=w?'w':'b',d={t:g.lastMoveAt||g.createdAt,bot:'p',op:'',side,san:g.moves,r:g.winner?(g.winner[0]===side?'v':'p'):'n',why:REASON[g.status]||(g.winner?'decisione di Lichess':'accordo o regolamento'),help:0,net:g.id,tc:g.clock?`${g.clock.initial/60}+${g.clock.increment}`:'',who:{n:o.user?.name||(o.aiLevel?`Computer livello ${o.aiLevel}`:'Anonimo'),e:String(o.rating||'senza punteggio')}};
+      try{table(d,{})}catch{continue}games['li'+g.id]=d;n++}
+    gkeep();openPlay();say(n?`${n===1?'Una partita nuova':n+' partite nuove'}. Toccane una per la revisione.`:'Nessuna partita nuova.')}
+  catch(e){say(e.message==='Failed to fetch'?'Lichess non risponde. Controlla la connessione.':e.message)}b.disabled=false}
+$('lib').onclick=e=>{e.stopPropagation();pull()};
 
 // ---------- Copia di sicurezza ----------
 $('bkx').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({app:'aperture',v:1,prog,hist,games,pref})],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`aperture-${ago(0)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
