@@ -528,7 +528,9 @@ hot?.snapshot(()=>L.game?{g:mode}:({id:L.id,mode,memo,ply,errs,over}));
 // ---------- Partite online su Lichess (Board API) ----------
 // Regola di Lichess: durante una partita dal vivo niente motore, libro o consigli. Finché NG esiste, look() si rifiuta e le altre schede sono chiuse.
 const API='https://lichess.org', TKEY='lichess-token', OKEY='lichess-opzioni', CID=location.host+location.pathname.replace(/[^/]*$/,'');
-const TIMES=['10+0','10+5','15+10','30+0'], CAST={e1h1:'e1g1',e1a1:'e1c1',e8h8:'e8g8',e8a8:'e8c8'};
+// Lichess: durata stimata = minuti*60 + 40*incremento. Sotto 480 s è blitz: dalla Board API solo sfide dirette.
+const blitz=t=>{const[m,i]=t.split('+');return m*60+40*i<480};
+const TIMES=['3+0','3+2','5+0','5+5','10+0','10+5','15+10','30+0'], CAST={e1h1:'e1g1',e1a1:'e1c1',e8h8:'e8g8',e8a8:'e8c8'};
 let tok=null, me=null, evs=null, gst=null, hunt=null, inbox=[], netMsg='', lock=null, nopt={time:'10+0',rated:false};
 try{tok=localStorage.getItem(TKEY);Object.assign(nopt,JSON.parse(localStorage.getItem(OKEY))||{})}catch{}
 const wait=ms=>new Promise(r=>setTimeout(r,ms)), auth=()=>({Authorization:'Bearer '+tok});
@@ -568,9 +570,9 @@ function netUI(){const b=(k,v,t)=>`<button data-${k}="${v}" aria-pressed="${Stri
   if(!tok)$('nb').innerHTML=`<p>Giochi contro persone vere con un account gratuito di Lichess. La password la scrivi solo sul loro sito.</p>${m}<button class="big" data-n="in">Accedi con Lichess</button><p class="nt">Il punteggio di Lichess è separato da quello di chess.com.</p>`;
   else if(hunt)$('nb').innerHTML=`${m}<p class="hunt"><i></i>${esc(hunt.label)}</p><button class="big" data-n="stop">Annulla</button><p class="nt">Tieni aperta l’app: se la chiudi, la ricerca si interrompe.</p>`;
   else{const p=me?.perfs?.rapid;$('nb').innerHTML=`${m}${inbox.map(c=>`<div class="ch"><span><b>${esc(c.who)}</b> ti sfida<br><small>${esc(c.what)}</small></span><button data-yes="${esc(c.id)}">Accetta</button><button data-no="${esc(c.id)}">Rifiuta</button></div>`).join('')}
-    <section><h3>Tempo per giocatore</h3><div class="pick two">${TIMES.map(t=>b('time',t,`${t.split('+')[0]} min<small>${t.endsWith('+0')?'senza incremento':'+'+t.split('+')[1]+' secondi a mossa'}</small>`)).join('')}</div></section>
+    <section><h3>Tempo per giocatore</h3><div class="pick two">${TIMES.map(t=>b('time',t,`${t.split('+')[0]} min<small>${blitz(t)?(t.endsWith('+0')?'secchi':'+'+t.split('+')[1]+' secondi')+', solo con amici':t.endsWith('+0')?'senza incremento':'+'+t.split('+')[1]+' secondi a mossa'}</small>`)).join('')}</div></section>
     <section><h3>Tipo di partita</h3><div class="pick two">${b('rated',false,'Amichevole<small>non cambia il punteggio</small>')}${b('rated',true,'Classificata<small>vale per il punteggio</small>')}</div></section>
-    <button class="big" data-n="seek"${me?'':' disabled'}>Cerca avversario</button>
+    ${blitz(nopt.time)?'<p class="ng">Con questo tempo Lichess permette alle app solo le sfide tra amici. Per un avversario a caso scegli 5 min +5 secondi o più.</p>':`<button class="big" data-n="seek"${me?'':' disabled'}>Cerca avversario</button>`}
     <section><h3><label for="nfr">Sfida un amico</label></h3><div class="fr"><input id="nfr" maxlength="30" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Nome utente su Lichess"><button data-n="friend">Sfida</button></div></section>
     <p class="nt">${me?`Sei collegato come ${esc(me.username)}${p?`, rapid ${p.rating}${p.prov?'?':''}`:''}.`:'Collegamento a Lichess…'} <button class="lk" data-n="out">Esci dall’account</button></p>
     <p class="nt">Durante la partita Aiuto, motore e repertorio sono spenti, come chiede Lichess. La revisione si apre alla fine.</p>`}}
