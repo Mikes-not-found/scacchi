@@ -1,5 +1,5 @@
 // Copia locale dell'app: funziona offline. La versione cambia a ogni pubblicazione.
-const V='aperture-d90fe8ba68',CORE=["./", "chess.js", "motore.js", "book.json", "problemi.json", "manifest.webmanifest", "icon-192.png", "licenze.html"];
+const V='aperture-8fa5a421e7',CORE=["./", "chess.js", "motore.js", "book.json", "problemi.json", "manifest.webmanifest", "icon-192.png", "licenze.html"];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('aperture-')&&x!==V&&x!=='aperture-motore').map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
