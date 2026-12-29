@@ -99,7 +99,7 @@ html.tx #board{background:var(--tav) 0 0/100% 100%}html.tx #sq button,html.tx #s
 dialog{border:0;padding:0;width:100%;max-width:560px;max-height:86%;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);overflow:hidden}
 dialog:focus{outline:none}dialog[open]{display:flex;flex-direction:column;animation:up .2s ease-out}@keyframes up{from{transform:translateY(40%)}}dialog::backdrop{background:#0009}
 .hd{padding:16px 16px 10px;display:grid;gap:12px}.hd div{display:flex;gap:6px}h2{font-size:24px;flex:1;align-self:center}
-#shop{overflow-y:auto;overscroll-behavior:contain;padding:0 16px 24px}#shop h3{margin:4px 0 8px;font-size:17px}.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}#ops button{min-height:54px;padding:4px;background:var(--sel);font-size:15px}#ops small{display:block;font:400 13px/1.2 Figtree,sans-serif;opacity:.8}#all{width:100%;margin-bottom:8px}#ops button[aria-pressed=true]{background:color-mix(in srgb,var(--hi) 20%,var(--brand));outline:2px solid var(--hi);outline-offset:-2px}
+#shop{overflow-y:auto;overscroll-behavior:contain;padding:0 16px 24px}#shop h3{margin:4px 0 8px;font-size:17px}.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}#ops button{min-height:54px;padding:4px;background:var(--sel);font-size:15px}#cats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}#cats button{min-height:44px;padding:0 14px;border-radius:22px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);font-size:15px}#cats button[aria-pressed=true]{background:color-mix(in srgb,var(--hi) 20%,var(--brand));box-shadow:inset 0 0 0 2px var(--hi)}.cd{margin:0 0 10px;font-size:15px;opacity:.85}.onot{margin:0 0 16px;font-size:15px;line-height:1.45}#ops small{display:block;font:400 13px/1.2 Figtree,sans-serif;opacity:.8}#all{width:100%;margin-bottom:8px}#ops button[aria-pressed=true]{background:color-mix(in srgb,var(--hi) 20%,var(--brand));outline:2px solid var(--hi);outline-offset:-2px}
 #all{background:var(--hi);color:#23142b;min-height:54px;border-radius:14px}
 
 #list button{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;min-height:64px;text-align:left;padding:10px;border-bottom:1px solid var(--line);border-radius:0;font-size:17px}
@@ -193,7 +193,7 @@ dialog{position:fixed;inset:0 0 0 auto;width:var(--pw);max-width:none;height:100
 #tabs button,#tabs #me{min-height:54px;display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:0 14px;font-size:18px}#tabs svg{width:26px;height:26px}#logo svg{width:46px;height:46px}#tabs em{position:static;margin-left:auto;font-size:14px;line-height:22px;border-radius:11px;padding:0 8px}}
 @media(min-width:1700px) and (min-height:560px) and (min-aspect-ratio:1/1){:root{--sw:250px;--pw:500px}}
 </style>
-<dialog id="sheet" aria-labelledby="st"><div class="hd"><div><h2 id="st">Scegli un'apertura</h2><button id="shut" style="padding:0 12px">Chiudi</button></div></div><div id="shop"><div id="ops" role="group" aria-label="Apertura"></div><button id="all"></button><div id="list"></div></div></dialog>
+<dialog id="sheet" aria-labelledby="st"><div class="hd"><div><h2 id="st">Scegli un'apertura</h2><button id="shut" style="padding:0 12px">Chiudi</button></div></div><div id="shop"><div id="cats" role="group" aria-label="Categoria"></div><div id="ops" role="group" aria-label="Apertura"></div><button id="all"></button><div id="list"></div></div></dialog>
 <dialog id="home" aria-labelledby="ht"><div class="hd"><div><h2 id="ht">Gioca</h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div id="hm"></div></dialog>
 <dialog id="gms" aria-labelledby="gt"><div class="hd"><div><h2 id="gt">Le tue partite</h2><button data-x style="padding:0 12px">Chiudi</button></div><div id="gmv" class="seg" role="group" aria-label="Vista"><button data-w="mine">Analizzate</button><button data-w="cc">chess.com</button><button data-w="li">Lichess</button><button data-w="pgn">PGN</button></div></div><div id="gl"><div id="gm-mine"><div id="gmf" class="fl" role="group" aria-label="Provenienza"></div><div id="old"></div></div><div id="gm-cc"></div><div id="gm-li"><button id="lib">Aggiorna da Lichess</button><p class="nt" id="lim" role="status"></p><div id="lil"></div></div><div id="gm-pgn"><p class="zp" style="margin-top:0">Incolla il testo di una partita, o apri un file .pgn anche con molte partite.</p><textarea id="pgt" rows="5" aria-label="Testo PGN" spellcheck="false" placeholder="1. e4 e5 2. Nf3 Nc6…"></textarea><button id="pgb">Apri un file .pgn</button><input type="file" id="pgf" accept=".pgn,.txt,text/plain,application/x-chess-pgn" hidden><div id="pgr"></div></div></div></dialog>
 <dialog id="syn" aria-labelledby="yh"><div class="hd"><div><h2 id="yh">PC e telefono</h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div class="in" id="yc" style="padding:0 16px 24px"></div></dialog>
@@ -215,7 +215,962 @@ dialog{position:fixed;inset:0 0 0 auto;width:var(--pw);max-width:none;height:100
 <script>
 {
 // Repertorio: [id, nome, mosse]. Il testo tra { } spiega la mossa che lo precede.
-const DATA=[{"id": "it", "name": "Italiana", "side": "w", "lines": [["pianissimo", "Giuoco Pianissimo", "e4 {Prendi il centro e apri la strada ad alfiere e donna.} e5 Nf3 {Sviluppi il cavallo attaccando subito il pedone e5.} Nc6 Bc4 {L'alfiere italiano: punta f7, la casa più debole del Nero.} Bc5 c3 {Prepara d4 e lascia una casa di ritirata all'alfiere.} Nf6 d3 {Difendi e4 con calma. La spinta in d4 arriverà più avanti.} d6 O-O {Re al sicuro prima di aprire il centro.} O-O Re1 {Sostieni e4 e liberi f1 per il cavallo.} a6 Bb3 {Anticipi b5 e tieni pronta la ritirata in c2.} Ba7 h3 {Impedisci l'inchiodatura in g4. Piano: cavallo b1-d2-f1-g3.}"], ["rottura-d5", "Pianissimo con d5", "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 O-O O-O d5 exd5 {Il Nero ha aperto il centro: cambia, così il pedone e5 resta da difendere.} Nxd5 Re1 {Colonna aperta e pressione diretta su e5.} Bg4 Nbd2 {Rompi l'effetto dell'inchiodatura e porti un altro pezzo verso e4.}"], ["fegatello", "Attacco Fegatello", "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 {Due pezzi su f7: il Nero deve reagire subito.} d5 exd5 {Apri la diagonale e chiedi al Nero come vuole riprendere.} Nxd5 Nxf7 {Il sacrificio Fegatello: il re nero finisce al centro.} Kxf7 Qf3+ {Scacco e attacco al cavallo d5 insieme.} Ke6 Nc3 {Terzo pezzo sul cavallo inchiodato in d5. L'attacco vale il materiale.}"], ["polerio", "Due Cavalli, Polerio", "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ {Scacco: salvi l'alfiere guadagnando un tempo.} c6 dxc6 {Tieni il pedone in più.} bxc6 Be2 {Casa sicura per l'alfiere. Il Nero ha sviluppo, tu un pedone.} h6 Nf3 {Il cavallo torna in gioco.} e4 Ne5 {Avamposto centrale invece di un'altra ritirata.} Bd6 d4 {Sostieni il cavallo e liberi i pezzi.} exd3 Nxd3 {Hai un pedone in più, il Nero ha attività in cambio: completa lo sviluppo.}"], ["traxler", "Contrattacco Traxler", "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Bxf7+ {Più sicuro che prendere col cavallo: guadagni un pedone e il Nero perde l'arrocco.} Ke7 Bb3 {Ritirata prudente: tieni la diagonale e il pedone in più.} Rf8 O-O {Metti il re al sicuro prima che il Nero attacchi f2.} d6 Nc3 {Sviluppi e guardi la casa d5.}"], ["ungherese", "Difesa Ungherese", "e4 e5 Nf3 Nc6 Bc4 Be7 d4 {Il Nero è passivo: occupa subito il centro.} d6 h3 {Togli la casa g4 all'alfiere campochiaro.} Nf6 Nc3 {Difendi e4 sviluppando.} O-O O-O {Più spazio e pezzi attivi: stai meglio.}"], ["shilling", "Trappola Blackburne", "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 {Non prendere in e5: Donna g5 sarebbe la trappola. Cambia il cavallo.} exd4 O-O {Arrocca: sei avanti nello sviluppo.} Nf6 Re1 {Difendi e4 e minacci di spingere in e5.}"]]}, {"id": "lo", "name": "London", "side": "w", "lines": [["principale", "Schema principale", "d4 {Controlli e5 e c5 e apri la diagonale all'alfiere.} d5 Bf4 {La mossa chiave: l'alfiere esce prima di chiudere con e3.} Nf6 e3 {Sostieni d4 e liberi l'altro alfiere.} c5 c3 {La piramide c3-d4-e3: il centro resta saldo.} Nc6 Nd2 {Prima questo cavallo: controlla e4 e copre b3.} e6 Ngf3 {Punta la casa e5.} Bd6 Bg3 {Lascia che cambi lui: riprendendo apri la colonna h.} O-O Bd3 {Punta h7: è il pezzo d'attacco della London.} b6 Ne5 {Avamposto ideale. Poi f4 e attacco sul re.}"], ["donna-b6", "Donna nera in b6", "d4 d5 Bf4 Nf6 e3 c5 c3 Qb6 Qb3 {Donna contro donna: difendi b2 senza passività.} c4 Qc2 {Ti ritiri: ora il centro nero è fisso e puoi colpirlo.} g6 Nd2 {Sviluppi e prepari la rottura in e4.}"], ["trappola-f5", "Trappola in f5", "d4 d5 Bf4 Nf6 e3 c5 c3 Qb6 Qb3 c4 Qc2 Bf5 Qxf5 {Puoi prendere! Il Nero conta sulla donna in b2, ma ha lasciato c8.} Qxb2 Qc8# {Scacco matto: niente può coprire d8.}"], ["alfiere-f5", "Alfiere nero in f5", "d4 d5 Bf4 Nf6 e3 Bf5 c4 {L'alfiere ha lasciato b7: cambia piano e attacca il centro.} e6 Nc3 {Aumenti la pressione su d5.} c6 Qb3 {Colpisci b7, rimasto senza difesa.} Qb6 c5 {Guadagni spazio e costringi la donna a decidere.} Qxb3 axb3 {Colonna a aperta. Piano: b4 e b5.}"], ["est-indiana", "Contro l'Est-Indiana", "d4 Nf6 Bf4 g6 e3 {Stesso schema di sempre.} Bg7 Nf3 {Controlli e5, la spinta che il Nero vuole.} d6 h3 {Prepari una casa di ritirata per l'alfiere in h2.} O-O Be2 {Qui l'alfiere sta meglio in e2: g6 chiude la diagonale verso h7.} Nbd7 O-O {Sviluppo completo. Prossimo passo: c4 oppure c3.}"], ["cambio-d4", "Cambio in d4", "d4 d5 Bf4 c5 e3 {Non prendere in c5: tieni il centro.} cxd4 exd4 {Ora hai la colonna e semiaperta.} Nc6 c3 {Consolidi d4.} Nf6 Bd3 {Togli la casa f5 all'alfiere nero.} Bg4 Qb3 {Attacchi b7 e d5 ora che l'alfiere è uscito.}"], ["ordine-e6", "Nero con e6", "d4 d5 Bf4 Nf6 e3 e6 Nd2 {Sviluppi e tieni flessibile l'altro cavallo.} Bd6 Bg3 {Se cambia, riprendi col pedone h e apri la torre.} O-O Bd3 {Diagonale verso h7.} c5 c3 {La solita piramide.} Nc6 Ngf3 {Rientri nello schema principale con un altro ordine di mosse.} Re8 Ne5 {Stesso avamposto, stesso piano.}"]]}, {"id": "ck", "name": "Caro-Kann", "side": "b", "lines": [["classica", "Variante Classica", "e4 c6 {Prepari d5 senza chiudere l'alfiere campochiaro.} d4 d5 {Sfidi subito il centro.} Nc3 dxe4 {Cambi per liberare la casa f5.} Nxe4 Bf5 {L'alfiere esce attaccando il cavallo.} Ng3 Bg6 {Resti sulla diagonale.} h4 h6 {Necessaria: dai una casa all'alfiere in h7.} Nf3 Nd7 {Impedisci il salto in e5.} h5 Bh7 {L'alfiere è salvo.} Bd3 Bxd3 {Cambi il pezzo d'attacco del Bianco.} Qxd3 e6 {Struttura solidissima.} Bd2 Ngf6 {Sviluppi e controlli e4.} O-O-O Be7 {Pronto ad arroccare. Poi la spinta in c5.}"], ["avanzata", "Avanzata, Short", "e4 c6 d4 d5 e5 Bf5 {Prima l'alfiere fuori, poi e6: è il vantaggio sulla Francese.} Nf3 e6 {Ora puoi chiudere: l'alfiere è già attivo.} Be2 Nd7 {Sviluppi e prepari c5.} O-O Ne7 {Il cavallo va verso g6 o c6.} Nh4 Bg6 {Lascia che cambi lui: apri la colonna h.} Nd2 c5 {La rottura tipica: attacchi la base della catena.}"], ["tal", "Avanzata con h4", "e4 c6 d4 d5 e5 Bf5 h4 h5 {Blocchi h5 e scoraggi g4: l'alfiere non resta intrappolato.} Bd3 Bxd3 {Cambi volentieri i campochiaro.} Qxd3 Qa5+ {Scacco che disturba lo sviluppo bianco.} Nd2 e6 {Struttura solida. Il piano è c5.}"], ["cambio", "Variante di Cambio", "e4 c6 d4 d5 exd5 cxd5 {Riprendi verso il centro.} Bd3 Nc6 {Attacchi d4.} c3 Nf6 {Sviluppo naturale, controlli e4.} Bf4 Bg4 {Esci con l'alfiere prima di e6.} Qb3 Qd7 {Difendi b7 e colleghi i pezzi.} Nd2 e6 {Ora chiudi. Piano: attacco di minoranza con b5-b4.}"], ["panov", "Attacco Panov", "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 {Difendi d5 sviluppando.} Nc3 e6 {Sostegno solido al centro.} Nf3 Bb4 {Inchiodi il cavallo e aumenti il controllo di e4.} cxd5 Nxd5 {Riprendi di cavallo: d4 resta un pedone isolato.} Bd2 Nc6 {Pressione su d4.} Bd3 O-O {Re al sicuro, bersaglio chiaro: d4.}"], ["due-cavalli", "Due Cavalli", "e4 c6 Nc3 d5 Nf3 Bg4 {Inchioda: qui l'alfiere in f5 soffrirebbe.} h3 Bxf3 {Cambia: la tua struttura è perfetta per giocare senza quell'alfiere.} Qxf3 e6 {Pedoni su case chiare, posizione senza debolezze.} d3 Nf6 {Sviluppi e premi su e4.} Bd2 Nbd7 {Completi lo sviluppo, tenendo d'occhio e5.}"], ["fantasia", "Variante Fantasia", "e4 c6 d4 d5 f3 e6 {Scelta solida: niente complicazioni.} Nc3 Bb4 {Inchiodi e minacci e4.} Bf4 Ne7 {Sviluppi senza ostacolare il pedone f e prepari l'arrocco.} Qd3 b6 {Prepari l'alfiere in a6 per attaccare la donna.}"]]}, {"id": "sl", "name": "Slava", "side": "b", "lines": [["accettata", "Slava, linea principale", "d4 d5 {Occupi il centro e fermi e4.} c4 c6 {La Slava: difendi d5 senza chiudere l'alfiere campochiaro.} Nf3 Nf6 {Sviluppi e controlli e4.} Nc3 dxc4 {Adesso puoi prendere: il Bianco deve perdere tempo per riavere il pedone.} a4 Bf5 {L'alfiere esce prima di e6: è lo scopo della Slava.} e3 e6 {Chiudi solo ora che l'alfiere è fuori.} Bxc4 Bb4 {Inchiodi il cavallo e sfrutti b4, indebolita da a4.} O-O O-O {Re al sicuro. Piano: Cbd7 e poi c5 o e5.}"], ["cambio", "Slava, Cambio", "d4 d5 c4 c6 cxd5 cxd5 {Riprendi col pedone: posizione simmetrica e solida.} Nc3 Nf6 {Sviluppi e controlli e4.} Nf3 Nc6 {Ora che il pedone c non c'è più, questa è la casa migliore.} Bf4 Bf5 {Copi l'idea: alfiere fuori prima di e6.} e3 e6 {Struttura solida.} Bd3 Bxd3 {Cambia: non c'è motivo di farti doppiare i pedoni.} Qxd3 Bd6 {Proponi un altro cambio e prepari l'arrocco.}"], ["lenta", "Slava con e3", "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 {Il Bianco ha chiuso il suo alfiere, tu fai uscire il tuo.} Nc3 e6 {Consolidi d5.} Nh4 Bg6 {Lascia che cambi lui.} Nxg6 hxg6 {Apri la colonna h per la torre.}"], ["merano", "Slava con Cc3 ed e3", "d4 d5 c4 c6 Nc3 Nf6 e3 e6 {Qui l'alfiere in f5 lascerebbe scoperto b7: meglio la via solida.} Nf3 Nbd7 {Prepari dxc4 e poi b5.} Bd3 dxc4 {Prendi proprio quando l'alfiere ha già mosso: gli fai perdere un tempo.} Bxc4 b5 {Guadagni spazio attaccando l'alfiere.} Bd3 Bb7 {L'alfiere si sveglia sulla diagonale lunga. Poi a6 e c5.}"], ["london", "Contro la London", "d4 d5 Bf4 Nf6 {Sviluppi con calma.} e3 c5 {Attacchi subito il centro.} c3 Nc6 {Aumenti la pressione su d4.} Nf3 Qb6 {Il punto debole della London è b2.} Qb3 c4 {Scacci la donna guadagnando spazio.} Qxb6 axb6 {Si apre la colonna a per la torre. Poi b5 e b4.}"], ["catalana", "Slava contro g3", "d4 d5 c4 c6 Nf3 Nf6 g3 Bf5 {Ancora l'alfiere fuori prima di e6.} Bg2 e6 {Tieni d5 ben difeso: è lì che punta il suo alfiere.} O-O Be7 {Prepari l'arrocco.} Nc3 O-O {Completi la sicurezza del re. Poi Cbd7.}"], ["inglese", "Contro l'Inglese", "c4 c6 {Stesso schema anche contro 1.c4: prepari d5.} Nf3 d5 {Sfidi il centro.} g3 Nf6 {Sviluppi difendendo d5.} Bg2 Bf5 {L'alfiere esce come sempre.} O-O e6 {La solita struttura solida.}"]]}, {"id": "e4", "name": "Altre difese", "side": "w", "lines": [["siciliana-cf6", "Siciliana Alapin, Cf6", "e4 {Il Nero può non rispondere e5: ecco cosa fare negli altri casi.} c5 c3 {L'Alapin: prepari d4 per riprendere col pedone. Eviti tutta la teoria della Siciliana.} Nf6 e5 {Il cavallo attacca e4: spingi e lo scacci.} Nd5 d4 {Occupi il centro.} cxd4 Nf3 {Sviluppi prima di riprendere.} Nc6 cxd4 {Ora riprendi: hai un centro forte.} d6 Bc4 {Attacchi il cavallo in d5.} Nb6 Bb5 {Eviti lo scambio e inchiodi il cavallo c6.}"], ["siciliana-d5", "Siciliana Alapin, d5", "e4 c5 c3 d5 exd5 {Apri il centro e fai uscire presto la donna nera.} Qxd5 d4 {Occupi il centro. Il tuo cavallo non può andare in c3, quindi per ora la donna nera sta comoda.} Nf6 Nf3 {Sviluppi e difendi d4.} e6 Bd3 {Prepari l'arrocco e punti h7.} Nc6 O-O {Re al sicuro.} cxd4 cxd4 {Pedone isolato, ma pezzi attivi e più spazio.} Be7 Nc3 {Sviluppi attaccando la donna.}"], ["francese", "Francese, Avanzata", "e4 e6 d4 {Due pedoni al centro.} d5 e5 {Guadagni spazio e chiudi l'alfiere campochiaro nero.} c5 c3 {Difendi d4, la base della catena.} Nc6 Nf3 {Un altro difensore per d4.} Qb6 a3 {Prepari b4 per guadagnare spazio e difendere b2.} c4 Nbd2 {Attacchi c4 e riattivi i pezzi.}"], ["caro-kann", "Caro-Kann, Avanzata", "e4 c6 d4 {Prendi il centro.} d5 e5 {Spazio. La conosci già dall'altra parte della scacchiera.} Bf5 Nf3 {Sviluppo semplice e solido.} e6 Be2 {Prepari l'arrocco.} c5 Be3 {Sostieni d4 sviluppando.} cxd4 Nxd4 {Riprendi attaccando l'alfiere f5.} Ne7 O-O {Re al sicuro. Poi c4 per aprire il gioco.}"], ["scandinava-da5", "Scandinava, Da5", "e4 d5 exd5 {Prendi: la donna nera dovrà uscire presto.} Qxd5 Nc3 {Sviluppi attaccando la donna: guadagni un tempo.} Qa5 d4 {Occupi il centro.} Nf6 Nf3 {Sviluppo naturale.} c6 Bc4 {Punta f7 ed e6.} Bf5 Bd2 {Minacci di spostare il cavallo con attacco di scoperta sulla donna.} e6 Nd5 {Ecco la scoperta: la donna è attaccata dall'alfiere.} Qd8 Nxf6+ {Cambi un buon difensore.} Qxf6 Qe2 {Prepari l'arrocco lungo e la spinta in d5.}"], ["scandinava-cf6", "Scandinava, Cf6", "e4 d5 exd5 Nf6 d4 {Non serve difendere d5: meglio il centro.} Nxd5 Nf3 {Sviluppi con calma.} g6 c4 {Scacci il cavallo guadagnando spazio.} Nb6 Nc3 {Sostieni il centro.} Bg7 h3 {Impedisci Ag4, che attaccherebbe d4 indirettamente.}"], ["pirc", "Pirc e Moderna", "e4 d6 d4 {Se ti lascia il centro, prendilo.} Nf6 Nc3 {Difendi e4.} g6 Nf3 {Lo schema classico: semplice e solido.} Bg7 Be2 {Prepari l'arrocco.} O-O O-O {Hai più spazio. Piano: Te1 ed e5.}"], ["petrov", "Difesa Petrov", "e4 e5 Nf3 {Attacchi e5.} Nf6 Nxe5 {Prendi il pedone.} d6 Nf3 {Torni indietro: è la scelta più solida.} Nxe4 d4 {Riprendi spazio al centro.} d5 Bd3 {Sfidi il cavallo in e4.} Nc6 O-O {Re al sicuro. Poi Te1 e c4.}"], ["philidor", "Difesa Philidor", "e4 e5 Nf3 d6 d4 {Il Nero è passivo: apri il centro.} exd4 Nxd4 {Cavallo forte al centro.} Nf6 Nc3 {Difendi e4.} Be7 Be2 {Sviluppo semplice.} O-O O-O {Più spazio e pezzi liberi. Piano: f4.}"]]}, {"id": "qg", "name": "Gambetto di Donna", "side": "w", "extra": true, "lines": [["rifiutato", "Rifiutato", "d4 {Centro.} d5 c4 {Il gambetto: offri un pedone laterale per togliere il Nero dal centro.} e6 Nc3 {Aumenti la pressione su d5.} Nf6 Bg5 {Inchiodi il cavallo che difende d5.} Be7 e3 {Liberi l'altro alfiere.} O-O Nf3 {Sviluppi.} Nbd7 Rc1 {La torre va sulla colonna che si aprirà.}"], ["accettato", "Accettato", "d4 d5 c4 dxc4 e3 {Non è un vero gambetto: il pedone torna subito.} Nf6 Bxc4 {Ripreso, con sviluppo.} e6 Nf3 {Prepari l'arrocco.} c5 O-O {Posizione comoda, con più attività.}"], ["slava", "Contro la Slava", "d4 d5 c4 c6 Nf3 {Sviluppi mantenendo la tensione.} Nf6 Nc3 {Pressione su d5.} dxc4 a4 {Impedisci b5: così riprendi il pedone.} Bf5 Ne5 {Il cavallo va a riprendere in c4 e prepara f3 ed e4.}"]]}, {"id": "sp", "name": "Spagnola", "side": "w", "extra": true, "lines": [["chiusa", "Spagnola Chiusa", "e4 e5 Nf3 Nc6 Bb5 {La Spagnola: premi sul cavallo che difende e5.} a6 Ba4 {Mantieni la pressione.} Nf6 O-O {Il pedone e4 si può lasciare: lo riprendi.} Be7 Re1 {Ora e4 è difeso davvero.} b5 Bb3 {Diagonale verso f7.} d6 c3 {Prepari d4 e una casa per l'alfiere.} O-O h3 {Impedisci Ag4, poi giochi d4. È una delle posizioni più studiate degli scacchi.}"], ["aperta", "Spagnola Aperta", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 {Apri il centro contro il re non arroccato.} b5 Bb3 {Ti ritiri puntando f7.} d5 dxe5 {Riprendi il pedone.} Be6 c3 {Casa in c2 per l'alfiere.}"], ["berlinese", "Muro di Berlino", "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O {Offri e4.} Nxe4 d4 {Apri il centro.} Nd6 Bxc6 {Cambi, altrimenti perdi l'alfiere.} dxc6 dxe5 {Attacchi il cavallo.} Nf5 Qxd8+ {Cambi le donne: il Nero non può più arroccare.} Kxd8 Nc3 {Finale celebre: tu hai la maggioranza sul lato di re.}"]]}, {"id": "si", "name": "Siciliana", "side": "b", "extra": true, "lines": [["najdorf", "Najdorf con Ae2", "e4 c5 {La risposta più combattiva: lotti per d4 senza simmetria.} Nf3 d6 {Controlli e5.} d4 cxd4 {Cambi un pedone laterale con uno centrale.} Nxd4 Nf6 {Attacchi e4.} Nc3 a6 {La Najdorf: togli b5 ai pezzi bianchi e prepari b5.} Be2 e5 {Scacci il cavallo e prendi spazio.} Nb3 Be7 {Sviluppi e prepari l'arrocco.}"], ["najdorf-ag5", "Najdorf con Ag5", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 {Eviti i pedoni doppiati.} f4 Be7 {Togli l'inchiodatura.} Qf3 Qc7 {Controlli e5 e c4.} O-O-O Nbd7 {Prepari b5: arrocchi opposti e attacco contro attacco.}"], ["alapin", "Contro l'Alapin", "e4 c5 c3 Nf6 {Attacchi e4, che c3 non lascia più difendere al cavallo.} e5 Nd5 {Il cavallo sta bene al centro.} d4 cxd4 {Cambi.} Nf3 Nc6 {Sviluppi prima di decidere.}"]]}, {"id": "ki", "name": "Est-Indiana", "side": "b", "extra": true, "lines": [["classica", "Classica", "d4 Nf6 {Controlli e4.} c4 g6 {Prepari l'alfiere sulla diagonale lunga.} Nc3 Bg7 {Il pezzo chiave di questa difesa.} e4 d6 {Lasci il centro al Bianco, per ora.} Nf3 O-O {Re al sicuro.} Be2 e5 {Adesso lo attacchi.} O-O Nc6 {Pressione su d4.} d5 Ne7 {Il cavallo va verso il lato di re. Piano: Cd7, f5 e attacco.}"], ["samisch", "Sämisch", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O {Arrocchi e aspetti.} Be3 e5 {Colpisci il centro.} d5 Nh5 {Prepari f5.}"], ["fianchetto", "Con il fianchetto", "d4 Nf6 c4 g6 Nf3 Bg7 {Stesso schema.} g3 O-O {Re al sicuro.} Bg2 d6 {Prepari e5.} O-O Nbd7 {Sostieni la spinta in e5.}"]]}];
+const DATA=[
+{
+"id": "it",
+"name": "Italiana",
+"side": "w",
+"lines": [
+[
+"pianissimo",
+"Giuoco Pianissimo",
+"e4 {Prendi il centro e apri la strada ad alfiere e donna.} e5 Nf3 {Sviluppi il cavallo attaccando subito il pedone e5.} Nc6 Bc4 {L'alfiere italiano: punta f7, la casa più debole del Nero.} Bc5 c3 {Prepara d4 e lascia una casa di ritirata all'alfiere.} Nf6 d3 {Difendi e4 con calma. La spinta in d4 arriverà più avanti.} d6 O-O {Re al sicuro prima di aprire il centro.} O-O Re1 {Sostieni e4 e liberi f1 per il cavallo.} a6 Bb3 {Anticipi b5 e tieni pronta la ritirata in c2.} Ba7 h3 {Impedisci l'inchiodatura in g4. Piano: cavallo b1-d2-f1-g3.}"
+],
+[
+"rottura-d5",
+"Pianissimo con d5",
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 O-O O-O d5 exd5 {Il Nero ha aperto il centro: cambia, così il pedone e5 resta da difendere.} Nxd5 Re1 {Colonna aperta e pressione diretta su e5.} Bg4 Nbd2 {Rompi l'effetto dell'inchiodatura e porti un altro pezzo verso e4.}"
+],
+[
+"fegatello",
+"Attacco Fegatello",
+"e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 {Due pezzi su f7: il Nero deve reagire subito.} d5 exd5 {Apri la diagonale e chiedi al Nero come vuole riprendere.} Nxd5 Nxf7 {Il sacrificio Fegatello: il re nero finisce al centro.} Kxf7 Qf3+ {Scacco e attacco al cavallo d5 insieme.} Ke6 Nc3 {Terzo pezzo sul cavallo inchiodato in d5. L'attacco vale il materiale.}"
+],
+[
+"polerio",
+"Due Cavalli, Polerio",
+"e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ {Scacco: salvi l'alfiere guadagnando un tempo.} c6 dxc6 {Tieni il pedone in più.} bxc6 Be2 {Casa sicura per l'alfiere. Il Nero ha sviluppo, tu un pedone.} h6 Nf3 {Il cavallo torna in gioco.} e4 Ne5 {Avamposto centrale invece di un'altra ritirata.} Bd6 d4 {Sostieni il cavallo e liberi i pezzi.} exd3 Nxd3 {Hai un pedone in più, il Nero ha attività in cambio: completa lo sviluppo.}"
+],
+[
+"traxler",
+"Contrattacco Traxler",
+"e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Bxf7+ {Più sicuro che prendere col cavallo: guadagni un pedone e il Nero perde l'arrocco.} Ke7 Bb3 {Ritirata prudente: tieni la diagonale e il pedone in più.} Rf8 O-O {Metti il re al sicuro prima che il Nero attacchi f2.} d6 Nc3 {Sviluppi e guardi la casa d5.}"
+],
+[
+"ungherese",
+"Difesa Ungherese",
+"e4 e5 Nf3 Nc6 Bc4 Be7 d4 {Il Nero è passivo: occupa subito il centro.} d6 h3 {Togli la casa g4 all'alfiere campochiaro.} Nf6 Nc3 {Difendi e4 sviluppando.} O-O O-O {Più spazio e pezzi attivi: stai meglio.}"
+],
+[
+"shilling",
+"Trappola Blackburne",
+"e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 {Non prendere in e5: Donna g5 sarebbe la trappola. Cambia il cavallo.} exd4 O-O {Arrocca: sei avanti nello sviluppo.} Nf6 Re1 {Difendi e4 e minacci di spingere in e5.}"
+]
+]
+},
+{
+"id": "lo",
+"name": "London",
+"side": "w",
+"lines": [
+[
+"principale",
+"Schema principale",
+"d4 {Controlli e5 e c5 e apri la diagonale all'alfiere.} d5 Bf4 {La mossa chiave: l'alfiere esce prima di chiudere con e3.} Nf6 e3 {Sostieni d4 e liberi l'altro alfiere.} c5 c3 {La piramide c3-d4-e3: il centro resta saldo.} Nc6 Nd2 {Prima questo cavallo: controlla e4 e copre b3.} e6 Ngf3 {Punta la casa e5.} Bd6 Bg3 {Lascia che cambi lui: riprendendo apri la colonna h.} O-O Bd3 {Punta h7: è il pezzo d'attacco della London.} b6 Ne5 {Avamposto ideale. Poi f4 e attacco sul re.}"
+],
+[
+"donna-b6",
+"Donna nera in b6",
+"d4 d5 Bf4 Nf6 e3 c5 c3 Qb6 Qb3 {Donna contro donna: difendi b2 senza passività.} c4 Qc2 {Ti ritiri: ora il centro nero è fisso e puoi colpirlo.} g6 Nd2 {Sviluppi e prepari la rottura in e4.}"
+],
+[
+"trappola-f5",
+"Trappola in f5",
+"d4 d5 Bf4 Nf6 e3 c5 c3 Qb6 Qb3 c4 Qc2 Bf5 Qxf5 {Puoi prendere! Il Nero conta sulla donna in b2, ma ha lasciato c8.} Qxb2 Qc8# {Scacco matto: niente può coprire d8.}"
+],
+[
+"alfiere-f5",
+"Alfiere nero in f5",
+"d4 d5 Bf4 Nf6 e3 Bf5 c4 {L'alfiere ha lasciato b7: cambia piano e attacca il centro.} e6 Nc3 {Aumenti la pressione su d5.} c6 Qb3 {Colpisci b7, rimasto senza difesa.} Qb6 c5 {Guadagni spazio e costringi la donna a decidere.} Qxb3 axb3 {Colonna a aperta. Piano: b4 e b5.}"
+],
+[
+"est-indiana",
+"Contro l'Est-Indiana",
+"d4 Nf6 Bf4 g6 e3 {Stesso schema di sempre.} Bg7 Nf3 {Controlli e5, la spinta che il Nero vuole.} d6 h3 {Prepari una casa di ritirata per l'alfiere in h2.} O-O Be2 {Qui l'alfiere sta meglio in e2: g6 chiude la diagonale verso h7.} Nbd7 O-O {Sviluppo completo. Prossimo passo: c4 oppure c3.}"
+],
+[
+"cambio-d4",
+"Cambio in d4",
+"d4 d5 Bf4 c5 e3 {Non prendere in c5: tieni il centro.} cxd4 exd4 {Ora hai la colonna e semiaperta.} Nc6 c3 {Consolidi d4.} Nf6 Bd3 {Togli la casa f5 all'alfiere nero.} Bg4 Qb3 {Attacchi b7 e d5 ora che l'alfiere è uscito.}"
+],
+[
+"ordine-e6",
+"Nero con e6",
+"d4 d5 Bf4 Nf6 e3 e6 Nd2 {Sviluppi e tieni flessibile l'altro cavallo.} Bd6 Bg3 {Se cambia, riprendi col pedone h e apri la torre.} O-O Bd3 {Diagonale verso h7.} c5 c3 {La solita piramide.} Nc6 Ngf3 {Rientri nello schema principale con un altro ordine di mosse.} Re8 Ne5 {Stesso avamposto, stesso piano.}"
+]
+]
+},
+{
+"id": "ck",
+"name": "Caro-Kann",
+"side": "b",
+"lines": [
+[
+"classica",
+"Variante Classica",
+"e4 c6 {Prepari d5 senza chiudere l'alfiere campochiaro.} d4 d5 {Sfidi subito il centro.} Nc3 dxe4 {Cambi per liberare la casa f5.} Nxe4 Bf5 {L'alfiere esce attaccando il cavallo.} Ng3 Bg6 {Resti sulla diagonale.} h4 h6 {Necessaria: dai una casa all'alfiere in h7.} Nf3 Nd7 {Impedisci il salto in e5.} h5 Bh7 {L'alfiere è salvo.} Bd3 Bxd3 {Cambi il pezzo d'attacco del Bianco.} Qxd3 e6 {Struttura solidissima.} Bd2 Ngf6 {Sviluppi e controlli e4.} O-O-O Be7 {Pronto ad arroccare. Poi la spinta in c5.}"
+],
+[
+"avanzata",
+"Avanzata, Short",
+"e4 c6 d4 d5 e5 Bf5 {Prima l'alfiere fuori, poi e6: è il vantaggio sulla Francese.} Nf3 e6 {Ora puoi chiudere: l'alfiere è già attivo.} Be2 Nd7 {Sviluppi e prepari c5.} O-O Ne7 {Il cavallo va verso g6 o c6.} Nh4 Bg6 {Lascia che cambi lui: apri la colonna h.} Nd2 c5 {La rottura tipica: attacchi la base della catena.}"
+],
+[
+"tal",
+"Avanzata con h4",
+"e4 c6 d4 d5 e5 Bf5 h4 h5 {Blocchi h5 e scoraggi g4: l'alfiere non resta intrappolato.} Bd3 Bxd3 {Cambi volentieri i campochiaro.} Qxd3 Qa5+ {Scacco che disturba lo sviluppo bianco.} Nd2 e6 {Struttura solida. Il piano è c5.}"
+],
+[
+"cambio",
+"Variante di Cambio",
+"e4 c6 d4 d5 exd5 cxd5 {Riprendi verso il centro.} Bd3 Nc6 {Attacchi d4.} c3 Nf6 {Sviluppo naturale, controlli e4.} Bf4 Bg4 {Esci con l'alfiere prima di e6.} Qb3 Qd7 {Difendi b7 e colleghi i pezzi.} Nd2 e6 {Ora chiudi. Piano: attacco di minoranza con b5-b4.}"
+],
+[
+"panov",
+"Attacco Panov",
+"e4 c6 d4 d5 exd5 cxd5 c4 Nf6 {Difendi d5 sviluppando.} Nc3 e6 {Sostegno solido al centro.} Nf3 Bb4 {Inchiodi il cavallo e aumenti il controllo di e4.} cxd5 Nxd5 {Riprendi di cavallo: d4 resta un pedone isolato.} Bd2 Nc6 {Pressione su d4.} Bd3 O-O {Re al sicuro, bersaglio chiaro: d4.}"
+],
+[
+"due-cavalli",
+"Due Cavalli",
+"e4 c6 Nc3 d5 Nf3 Bg4 {Inchioda: qui l'alfiere in f5 soffrirebbe.} h3 Bxf3 {Cambia: la tua struttura è perfetta per giocare senza quell'alfiere.} Qxf3 e6 {Pedoni su case chiare, posizione senza debolezze.} d3 Nf6 {Sviluppi e premi su e4.} Bd2 Nbd7 {Completi lo sviluppo, tenendo d'occhio e5.}"
+],
+[
+"fantasia",
+"Variante Fantasia",
+"e4 c6 d4 d5 f3 e6 {Scelta solida: niente complicazioni.} Nc3 Bb4 {Inchiodi e minacci e4.} Bf4 Ne7 {Sviluppi senza ostacolare il pedone f e prepari l'arrocco.} Qd3 b6 {Prepari l'alfiere in a6 per attaccare la donna.}"
+]
+]
+},
+{
+"id": "sl",
+"name": "Slava",
+"side": "b",
+"lines": [
+[
+"accettata",
+"Slava, linea principale",
+"d4 d5 {Occupi il centro e fermi e4.} c4 c6 {La Slava: difendi d5 senza chiudere l'alfiere campochiaro.} Nf3 Nf6 {Sviluppi e controlli e4.} Nc3 dxc4 {Adesso puoi prendere: il Bianco deve perdere tempo per riavere il pedone.} a4 Bf5 {L'alfiere esce prima di e6: è lo scopo della Slava.} e3 e6 {Chiudi solo ora che l'alfiere è fuori.} Bxc4 Bb4 {Inchiodi il cavallo e sfrutti b4, indebolita da a4.} O-O O-O {Re al sicuro. Piano: Cbd7 e poi c5 o e5.}"
+],
+[
+"cambio",
+"Slava, Cambio",
+"d4 d5 c4 c6 cxd5 cxd5 {Riprendi col pedone: posizione simmetrica e solida.} Nc3 Nf6 {Sviluppi e controlli e4.} Nf3 Nc6 {Ora che il pedone c non c'è più, questa è la casa migliore.} Bf4 Bf5 {Copi l'idea: alfiere fuori prima di e6.} e3 e6 {Struttura solida.} Bd3 Bxd3 {Cambia: non c'è motivo di farti doppiare i pedoni.} Qxd3 Bd6 {Proponi un altro cambio e prepari l'arrocco.}"
+],
+[
+"lenta",
+"Slava con e3",
+"d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 {Il Bianco ha chiuso il suo alfiere, tu fai uscire il tuo.} Nc3 e6 {Consolidi d5.} Nh4 Bg6 {Lascia che cambi lui.} Nxg6 hxg6 {Apri la colonna h per la torre.}"
+],
+[
+"merano",
+"Slava con Cc3 ed e3",
+"d4 d5 c4 c6 Nc3 Nf6 e3 e6 {Qui l'alfiere in f5 lascerebbe scoperto b7: meglio la via solida.} Nf3 Nbd7 {Prepari dxc4 e poi b5.} Bd3 dxc4 {Prendi proprio quando l'alfiere ha già mosso: gli fai perdere un tempo.} Bxc4 b5 {Guadagni spazio attaccando l'alfiere.} Bd3 Bb7 {L'alfiere si sveglia sulla diagonale lunga. Poi a6 e c5.}"
+],
+[
+"london",
+"Contro la London",
+"d4 d5 Bf4 Nf6 {Sviluppi con calma.} e3 c5 {Attacchi subito il centro.} c3 Nc6 {Aumenti la pressione su d4.} Nf3 Qb6 {Il punto debole della London è b2.} Qb3 c4 {Scacci la donna guadagnando spazio.} Qxb6 axb6 {Si apre la colonna a per la torre. Poi b5 e b4.}"
+],
+[
+"catalana",
+"Slava contro g3",
+"d4 d5 c4 c6 Nf3 Nf6 g3 Bf5 {Ancora l'alfiere fuori prima di e6.} Bg2 e6 {Tieni d5 ben difeso: è lì che punta il suo alfiere.} O-O Be7 {Prepari l'arrocco.} Nc3 O-O {Completi la sicurezza del re. Poi Cbd7.}"
+],
+[
+"inglese",
+"Contro l'Inglese",
+"c4 c6 {Stesso schema anche contro 1.c4: prepari d5.} Nf3 d5 {Sfidi il centro.} g3 Nf6 {Sviluppi difendendo d5.} Bg2 Bf5 {L'alfiere esce come sempre.} O-O e6 {La solita struttura solida.}"
+]
+]
+},
+{
+"id": "e4",
+"name": "Altre difese",
+"side": "w",
+"lines": [
+[
+"siciliana-cf6",
+"Siciliana Alapin, Cf6",
+"e4 {Il Nero può non rispondere e5: ecco cosa fare negli altri casi.} c5 c3 {L'Alapin: prepari d4 per riprendere col pedone. Eviti tutta la teoria della Siciliana.} Nf6 e5 {Il cavallo attacca e4: spingi e lo scacci.} Nd5 d4 {Occupi il centro.} cxd4 Nf3 {Sviluppi prima di riprendere.} Nc6 cxd4 {Ora riprendi: hai un centro forte.} d6 Bc4 {Attacchi il cavallo in d5.} Nb6 Bb5 {Eviti lo scambio e inchiodi il cavallo c6.}"
+],
+[
+"siciliana-d5",
+"Siciliana Alapin, d5",
+"e4 c5 c3 d5 exd5 {Apri il centro e fai uscire presto la donna nera.} Qxd5 d4 {Occupi il centro. Il tuo cavallo non può andare in c3, quindi per ora la donna nera sta comoda.} Nf6 Nf3 {Sviluppi e difendi d4.} e6 Bd3 {Prepari l'arrocco e punti h7.} Nc6 O-O {Re al sicuro.} cxd4 cxd4 {Pedone isolato, ma pezzi attivi e più spazio.} Be7 Nc3 {Sviluppi attaccando la donna.}"
+],
+[
+"francese",
+"Francese, Avanzata",
+"e4 e6 d4 {Due pedoni al centro.} d5 e5 {Guadagni spazio e chiudi l'alfiere campochiaro nero.} c5 c3 {Difendi d4, la base della catena.} Nc6 Nf3 {Un altro difensore per d4.} Qb6 a3 {Prepari b4 per guadagnare spazio e difendere b2.} c4 Nbd2 {Attacchi c4 e riattivi i pezzi.}"
+],
+[
+"caro-kann",
+"Caro-Kann, Avanzata",
+"e4 c6 d4 {Prendi il centro.} d5 e5 {Spazio. La conosci già dall'altra parte della scacchiera.} Bf5 Nf3 {Sviluppo semplice e solido.} e6 Be2 {Prepari l'arrocco.} c5 Be3 {Sostieni d4 sviluppando.} cxd4 Nxd4 {Riprendi attaccando l'alfiere f5.} Ne7 O-O {Re al sicuro. Poi c4 per aprire il gioco.}"
+],
+[
+"scandinava-da5",
+"Scandinava, Da5",
+"e4 d5 exd5 {Prendi: la donna nera dovrà uscire presto.} Qxd5 Nc3 {Sviluppi attaccando la donna: guadagni un tempo.} Qa5 d4 {Occupi il centro.} Nf6 Nf3 {Sviluppo naturale.} c6 Bc4 {Punta f7 ed e6.} Bf5 Bd2 {Minacci di spostare il cavallo con attacco di scoperta sulla donna.} e6 Nd5 {Ecco la scoperta: la donna è attaccata dall'alfiere.} Qd8 Nxf6+ {Cambi un buon difensore.} Qxf6 Qe2 {Prepari l'arrocco lungo e la spinta in d5.}"
+],
+[
+"scandinava-cf6",
+"Scandinava, Cf6",
+"e4 d5 exd5 Nf6 d4 {Non serve difendere d5: meglio il centro.} Nxd5 Nf3 {Sviluppi con calma.} g6 c4 {Scacci il cavallo guadagnando spazio.} Nb6 Nc3 {Sostieni il centro.} Bg7 h3 {Impedisci Ag4, che attaccherebbe d4 indirettamente.}"
+],
+[
+"pirc",
+"Pirc e Moderna",
+"e4 d6 d4 {Se ti lascia il centro, prendilo.} Nf6 Nc3 {Difendi e4.} g6 Nf3 {Lo schema classico: semplice e solido.} Bg7 Be2 {Prepari l'arrocco.} O-O O-O {Hai più spazio. Piano: Te1 ed e5.}"
+],
+[
+"petrov",
+"Difesa Petrov",
+"e4 e5 Nf3 {Attacchi e5.} Nf6 Nxe5 {Prendi il pedone.} d6 Nf3 {Torni indietro: è la scelta più solida.} Nxe4 d4 {Riprendi spazio al centro.} d5 Bd3 {Sfidi il cavallo in e4.} Nc6 O-O {Re al sicuro. Poi Te1 e c4.}"
+],
+[
+"philidor",
+"Difesa Philidor",
+"e4 e5 Nf3 d6 d4 {Il Nero è passivo: apri il centro.} exd4 Nxd4 {Cavallo forte al centro.} Nf6 Nc3 {Difendi e4.} Be7 Be2 {Sviluppo semplice.} O-O O-O {Più spazio e pezzi liberi. Piano: f4.}"
+]
+]
+},
+{
+"id": "qg",
+"name": "Gambetto di Donna",
+"side": "w",
+"extra": true,
+"lines": [
+[
+"rifiutato",
+"Rifiutato",
+"d4 {Centro.} d5 c4 {Il gambetto: offri un pedone laterale per togliere il Nero dal centro.} e6 Nc3 {Aumenti la pressione su d5.} Nf6 Bg5 {Inchiodi il cavallo che difende d5.} Be7 e3 {Liberi l'altro alfiere.} O-O Nf3 {Sviluppi.} Nbd7 Rc1 {La torre va sulla colonna che si aprirà.}"
+],
+[
+"accettato",
+"Accettato",
+"d4 d5 c4 dxc4 e3 {Non è un vero gambetto: il pedone torna subito.} Nf6 Bxc4 {Ripreso, con sviluppo.} e6 Nf3 {Prepari l'arrocco.} c5 O-O {Posizione comoda, con più attività.}"
+],
+[
+"slava",
+"Contro la Slava",
+"d4 d5 c4 c6 Nf3 {Sviluppi mantenendo la tensione.} Nf6 Nc3 {Pressione su d5.} dxc4 a4 {Impedisci b5: così riprendi il pedone.} Bf5 Ne5 {Il cavallo va a riprendere in c4 e prepara f3 ed e4.}"
+]
+],
+"cat": "altre"
+},
+{
+"id": "sp",
+"name": "Spagnola",
+"side": "w",
+"extra": true,
+"lines": [
+[
+"chiusa",
+"Spagnola Chiusa",
+"e4 e5 Nf3 Nc6 Bb5 {La Spagnola: premi sul cavallo che difende e5.} a6 Ba4 {Mantieni la pressione.} Nf6 O-O {Il pedone e4 si può lasciare: lo riprendi.} Be7 Re1 {Ora e4 è difeso davvero.} b5 Bb3 {Diagonale verso f7.} d6 c3 {Prepari d4 e una casa per l'alfiere.} O-O h3 {Impedisci Ag4, poi giochi d4. È una delle posizioni più studiate degli scacchi.}"
+],
+[
+"aperta",
+"Spagnola Aperta",
+"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 {Apri il centro contro il re non arroccato.} b5 Bb3 {Ti ritiri puntando f7.} d5 dxe5 {Riprendi il pedone.} Be6 c3 {Casa in c2 per l'alfiere.}"
+],
+[
+"berlinese",
+"Muro di Berlino",
+"e4 e5 Nf3 Nc6 Bb5 Nf6 O-O {Offri e4.} Nxe4 d4 {Apri il centro.} Nd6 Bxc6 {Cambi, altrimenti perdi l'alfiere.} dxc6 dxe5 {Attacchi il cavallo.} Nf5 Qxd8+ {Cambi le donne: il Nero non può più arroccare.} Kxd8 Nc3 {Finale celebre: tu hai la maggioranza sul lato di re.}"
+]
+],
+"cat": "altre"
+},
+{
+"id": "si",
+"name": "Siciliana",
+"side": "b",
+"extra": true,
+"lines": [
+[
+"najdorf",
+"Najdorf con Ae2",
+"e4 c5 {La risposta più combattiva: lotti per d4 senza simmetria.} Nf3 d6 {Controlli e5.} d4 cxd4 {Cambi un pedone laterale con uno centrale.} Nxd4 Nf6 {Attacchi e4.} Nc3 a6 {La Najdorf: togli b5 ai pezzi bianchi e prepari b5.} Be2 e5 {Scacci il cavallo e prendi spazio.} Nb3 Be7 {Sviluppi e prepari l'arrocco.}"
+],
+[
+"najdorf-ag5",
+"Najdorf con Ag5",
+"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 {Eviti i pedoni doppiati.} f4 Be7 {Togli l'inchiodatura.} Qf3 Qc7 {Controlli e5 e c4.} O-O-O Nbd7 {Prepari b5: arrocchi opposti e attacco contro attacco.}"
+],
+[
+"alapin",
+"Contro l'Alapin",
+"e4 c5 c3 Nf6 {Attacchi e4, che c3 non lascia più difendere al cavallo.} e5 Nd5 {Il cavallo sta bene al centro.} d4 cxd4 {Cambi.} Nf3 Nc6 {Sviluppi prima di decidere.}"
+]
+],
+"cat": "nero"
+},
+{
+"id": "ki",
+"name": "Est-Indiana",
+"side": "b",
+"extra": true,
+"lines": [
+[
+"classica",
+"Classica",
+"d4 Nf6 {Controlli e4.} c4 g6 {Prepari l'alfiere sulla diagonale lunga.} Nc3 Bg7 {Il pezzo chiave di questa difesa.} e4 d6 {Lasci il centro al Bianco, per ora.} Nf3 O-O {Re al sicuro.} Be2 e5 {Adesso lo attacchi.} O-O Nc6 {Pressione su d4.} d5 Ne7 {Il cavallo va verso il lato di re. Piano: Cd7, f5 e attacco.}"
+],
+[
+"samisch",
+"Sämisch",
+"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O {Arrocchi e aspetti.} Be3 e5 {Colpisci il centro.} d5 Nh5 {Prepari f5.}"
+],
+[
+"fianchetto",
+"Con il fianchetto",
+"d4 Nf6 c4 g6 Nf3 Bg7 {Stesso schema.} g3 O-O {Re al sicuro.} Bg2 d6 {Prepari e5.} O-O Nbd7 {Sostieni la spinta in e5.}"
+]
+],
+"cat": "nero"
+},
+{
+"id": "al",
+"name": "Alien Gambit",
+"side": "w",
+"extra": true,
+"rip": true,
+"cat": "att",
+"nota": "Contro la Caro-Kann con 4…Cf6. Dubbio: se il Nero risponde bene, Stockfish gli dà circa un pedone e mezzo di vantaggio. Vince quando sbaglia, quindi usalo nelle partite veloci.",
+"lines": [
+[
+"ag4",
+"Trappola: Ag4",
+"e4 {Aspetti la Caro-Kann.} c6 d4 {Occupi il centro.} d5 Nc3 {Difendi e4.} dxe4 Nxe4 {Riprendi con il cavallo.} Nf6 Ng5 {Invece di cambiare, punti f7.} h6 Nxf7 {Ecco l'Alien: un cavallo per tirare fuori il re.} Kxf7 Nf3 {Prepari il salto in e5 con scacco.} Bg4 Ne5+ {Scacco e attacco all'alfiere g4: riprendi il pezzo.} Kg8 Bc4+ {Prima un altro scacco: il re resta chiuso.} e6 Nxg4 {Materiale recuperato, re nero scoperto: posizione vinta.}"
+],
+[
+"af5",
+"Trappola: Af5 e matto",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7 Nf3 Bf5 Ne5+ {Il cavallo entra con scacco.} Kg8 Bc4+ {Il re non ha più case.} e6 g4 {Attacchi l'alfiere: non tutte le ritirate vanno bene.} Bh7 Bxe6# {Matto: il suo stesso alfiere gli toglie la casa h7.}"
+],
+[
+"c5",
+"La difesa migliore: c5",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7 Nf3 c5 Bc4+ {Scacco prima di tutto. Prendere in c5 cambierebbe le donne e spegnerebbe l'attacco.} e6 Qe2 {Punti e6 e prepari l'arrocco lungo.} cxd4 Bd2 {Sviluppi: conta la velocità, non il pedone.} Nc6 O-O-O {Tutti i pezzi in gioco. Il Nero sta meglio, ma deve difendersi con precisione.}"
+],
+[
+"c5-re8",
+"c5 e il re sbaglia casa",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7 Nf3 c5 Bc4+ Ke8 Qd3 {Minacci Dg6+. Ora stai meglio tu.}"
+],
+[
+"e6",
+"Difesa solida: e6",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7 Nf3 e6 Ne5+ {Avamposto forte, con scacco.} Kg8 Bd3 {Guardi g6 e h7, le case deboli attorno al re.} Bd6 Ng6 {Attacchi la torre in h8, ancora chiusa.}"
+]
+]
+},
+{
+"id": "mr",
+"name": "Martian Gambit",
+"side": "w",
+"extra": true,
+"rip": true,
+"cat": "att",
+"nota": "Contro la Caro-Kann con 4…Af5. Dubbio, come l'Alien: con la difesa giusta Stockfish dà al Nero poco più di un pedone di vantaggio. Molte risposte naturali però perdono subito.",
+"lines": [
+[
+"dd5",
+"Trappola: Dd5",
+"e4 {Aspetti la Caro-Kann.} c6 d4 {Occupi il centro.} d5 Nc3 {Difendi e4.} dxe4 Nxe4 {Riprendi con il cavallo.} Bf5 Ng5 {Il cavallo evita l'attacco e guarda e6 e f7.} Bg6 N1f3 {Il secondo cavallo punta e5.} h6 Ne6 {Ecco il Martian: lasci il cavallo in e6, dove attacca donna e f8.} fxe6 Ne5 {Attacchi l'alfiere g6. Il re nero non ha più il pedone f7 a proteggerlo.} Qd5 Nxg6 {Prendi e attacchi la torre h8.} Qe4+ Be2 {Pari lo scacco sviluppando.} Qxg6 Bh5 {La donna è inchiodata al re: è persa.}"
+],
+[
+"cf6",
+"Trappola: Cf6",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6 Ne5 Nf6 Nxg6 {Riprendi il pezzo e attacchi la torre.} Rg8 Bc4 {Punti e6. Il re nero resta bloccato al centro: posizione vinta.}"
+],
+[
+"dd6",
+"Il Nero non prende",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 Qd6 Nxf8 {Prendi l'alfiere: il Nero non potrà più arroccare.} Kxf8 Bd3 {Proponi il cambio e completi lo sviluppo. Stai meglio.}"
+],
+[
+"matto",
+"Trappola: matto in g6",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6 Ne5 Bh7 Bd3 Bxd3 Qxd3 {Riprendi con la donna: ora minacci matto in g6.} Nf6 Qg6# {Matto. Senza il pedone f7 e senza l'alfiere, g6 non la difende nessuno.}"
+],
+[
+"ah7",
+"Difesa Ah7",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6 Ne5 Bh7 Bd3 {Contesti la diagonale: la casa chiave è g6. Dh5+ subito non funziona, per g6.} Nf6 Ng6 {Il cavallo in g6 blocca torre e alfiere neri.} Rg8 c3 {Sostieni d4 con calma: il Nero fatica a liberarsi.}"
+],
+[
+"af5",
+"La difesa migliore: Af5",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6 Ne5 Bf5 g4 {Scacci l'alfiere guadagnando un tempo.} Bh7 Bd3 {Punti g6. Il Nero ha un pezzo in più: devi tenere alta la pressione.}"
+],
+[
+"af7",
+"Difesa Af7",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6 Ne5 Bf7 Bc4 {Premi su e6. Non avere fretta di prendere in f7.} Nf6 Qd3 {La donna guarda g6. Hai quasi pieno compenso per il pezzo.}"
+]
+]
+},
+{
+"id": "ev",
+"name": "Gambetto Evans",
+"side": "w",
+"extra": true,
+"rip": true,
+"cat": "att",
+"nota": "Solido: per Stockfish è circa pari. Dai un pedone per centro e sviluppo.",
+"lines": [
+[
+"aa5",
+"Linea principale, Aa5",
+"e4 {Centro.} e5 Nf3 {Attacchi e5.} Nc6 Bc4 {Punti f7.} Bc5 b4 {Il gambetto Evans: un pedone per guadagnare tempi.} Bxb4 c3 {Scacci l'alfiere e prepari d4.} Ba5 d4 {Apri il centro prima che arrocchi.} exd4 O-O {Re al sicuro, colonna e pronta.} Nge7 cxd4 {Hai il centro.} d5 exd5 {Apri le linee: conviene a chi è più sviluppato.} Nxd5 Ba3 {Togli al Nero l'arrocco corto.}"
+],
+[
+"goloso",
+"Il Nero prende anche c3",
+"e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O dxc3 Qb3 {Donna e alfiere insieme su f7.} Qf6 Bg5 {Scacci la donna: l'alfiere è difeso dal cavallo.} Qg6 Nxc3 {Tutti i tuoi pezzi giocano, i suoi sono a casa.}"
+],
+[
+"d6",
+"Difesa con d6",
+"e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Qb3 {Attacchi f7: la donna nera deve difendere.} Qd7 dxe5 {Apri la colonna d sulla donna.} dxe5 O-O {Arrocchi. Prossime mosse: Td1 oppure Aa3.}"
+],
+[
+"ae7",
+"Ritirata Ae7",
+"e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 {Centro pieno.} Na5 Nxe5 {Riprendi il pedone.} Nxc4 Nxc4 {Riprendi il pezzo.} d5 exd5 {Cambi.} Qxd5 Ne3 {Scacci la donna guadagnando un tempo.}"
+],
+[
+"ab6",
+"Evans rifiutato",
+"e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6 a4 {Minacci a5, che intrappolerebbe l'alfiere.} a6 O-O {Re al sicuro.} Nf6 d3 {Difendi e4. Hai spazio e nessun rischio.}"
+]
+]
+},
+{
+"id": "vi",
+"name": "Viennese",
+"side": "w",
+"extra": true,
+"rip": true,
+"cat": "att",
+"nota": "Solida e molto insidiosa: con la risposta giusta è pari, ma se il Nero accetta il gambetto stai già meglio.",
+"lines": [
+[
+"exf4",
+"Il Nero accetta",
+"e4 {Centro.} e5 Nc3 {La Viennese: difendi e4 e lasci libero il pedone f.} Nf6 f4 {Il gambetto viennese: colpisci e5.} exf4 e5 {Il cavallo non ha case buone: deve tornare in g8.} Ng8 Nf3 {Impedisci Dh4+.} d5 d4 {Centro enorme.} Bb4 Bxf4 {Riprendi il pedone: sviluppo e spazio sono tuoi.}"
+],
+[
+"de7",
+"Accetta e inchioda con De7",
+"e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 {Sciogli l'inchiodatura: il cavallo f6 è attaccato davvero.} Ng8 d4 {Sostieni e5.} d6 Bxf4 {Riprendi il pedone, con grande vantaggio.}"
+],
+[
+"cc6",
+"Errore comune: Cc6",
+"e4 e5 Nc3 Nf6 f4 Nc6 fxe5 {Prendi: ora il cavallo si espone.} Nxe5 d4 {Lo scacci con un tempo.} Ng6 e5 {E scacci anche l'altro.} Ng8 Nf3 {Due pedoni al centro contro un Nero rimasto a casa.}"
+],
+[
+"d5",
+"La risposta migliore: d5",
+"e4 e5 Nc3 Nf6 f4 d5 fxe5 {Prendi questo pedone, non d5.} Nxe4 Nf3 {Sviluppi e controlli h4.} Be7 d4 {Rinforzi e5.} O-O Bd3 {Sfidi il cavallo e4. Partita pari e viva.}"
+],
+[
+"d6",
+"Difesa passiva: d6",
+"e4 e5 Nc3 Nf6 f4 d6 Nf3 {Sviluppo naturale, premi su e5.} Nc6 d4 {Apri il centro: hai più spazio.}"
+]
+]
+},
+{
+"id": "sm",
+"name": "Smith-Morra",
+"side": "w",
+"extra": true,
+"rip": true,
+"cat": "att",
+"nota": "Contro la Siciliana. Corretto in pratica: dai un pedone, Stockfish lo valuta da pari a leggermente peggio per te, ma hai sviluppo e colonne aperte.",
+"lines": [
+[
+"trappola",
+"Trappola: la donna in d8",
+"e4 {Aspetti la Siciliana.} c5 d4 {Apri subito.} cxd4 c3 {Il gambetto Smith-Morra.} dxc3 Nxc3 {Un pedone in cambio di sviluppo e colonne c e d.} Nc6 Nf3 {Controlli d4 ed e5.} d6 Bc4 {Punti f7.} Nf6 e5 {Colpisci quando il re è ancora al centro.} Nxe5 Nxe5 {Cambi.} dxe5 Bxf7+ {Il re deve prendere e la donna d8 resta indifesa: Dxd8.}"
+],
+[
+"trappola2",
+"Cf6 e cambio donne",
+"e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 Nf6 e5 dxe5 Qxd8+ {Cambi le donne, ma non l'iniziativa.} Nxd8 Nb5 {Minacci Cc7+ con attacco alla torre a8.}"
+],
+[
+"principale",
+"Linea principale",
+"e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O {Re al sicuro prima di attaccare.} Nf6 Qe2 {Liberi d1 per la torre e sostieni e5.} Be7 Rd1 {La torre guarda la donna d8 e il pedone d6.} e5 Be3 {Sviluppi. Il pedone d6 e la casa d5 sono i tuoi bersagli.}"
+],
+[
+"cf6",
+"Rifiutato con Cf6",
+"e4 c5 d4 cxd4 c3 Nf6 e5 {Scacci il cavallo.} Nd5 Nf3 {Non avere fretta di riprendere in d4.} Nc6 Bc4 {Attacchi il cavallo.} Nb6 Bb3 {L'alfiere resta sulla diagonale di f7.}"
+],
+[
+"d5",
+"Rifiutato con d5",
+"e4 c5 d4 cxd4 c3 d5 exd5 {Cambi.} Qxd5 cxd4 {Riprendi: hai un centro mobile.} Nc6 Nf3 {Difendi d4.} Bg4 Nc3 {Attacchi la donna: guadagni un tempo.}"
+]
+]
+},
+{
+"id": "re",
+"name": "Gambetto di Re",
+"side": "w",
+"extra": true,
+"rip": true,
+"cat": "att",
+"nota": "Il classico dell'Ottocento. Rischioso anche per te: apri il tuo re e contro la difesa migliore stai un po' peggio.",
+"lines": [
+[
+"g5",
+"Accettato con g5",
+"e4 {Centro.} e5 f4 {Offri il pedone per aprire la colonna f.} exf4 Nf3 {Impedisci Dh4+.} g5 h4 {Rompi subito la catena di pedoni.} g4 Ne5 {Il cavallo punta f7 e g4.} Nf6 Bc4 {Secondo attaccante su f7.} d5 exd5 {Prendi.} Bd6 d4 {Sostieni il cavallo e attacchi f4. Partita tagliente: il Nero sta un po' meglio.}"
+],
+[
+"d5",
+"Difesa moderna: d5",
+"e4 e5 f4 exf4 Nf3 d5 exd5 {Prendi.} Nf6 Bc4 {Difendi d5 e guardi f7.} Nxd5 O-O {La torre entra sulla colonna f.} Be7 d4 {Centro, e attacco a f4.}"
+],
+[
+"cf6",
+"Difesa Cf6",
+"e4 e5 f4 exf4 Nf3 Nf6 e5 {Scacci il cavallo.} Nh5 d4 {Centro.} d5 Be2 {Prepari l'arrocco e punti il cavallo in h5.}"
+],
+[
+"ac5",
+"Rifiutato con Ac5",
+"e4 e5 f4 Bc5 Nf3 {Non prendere in e5: ci sarebbe Dh4+.} d6 c3 {Prepari d4.} Nf6 d4 {Guadagni un tempo sull'alfiere.} exd4 cxd4 {Centro pieno.} Bb6 Nc3 {Difendi e4 e sviluppi.}"
+]
+]
+},
+{
+"id": "st",
+"name": "Stafford",
+"side": "b",
+"extra": true,
+"rip": true,
+"cat": "nero",
+"nota": "Contro 1.e4 e5 2.Cf3. Solo trappole: se il Bianco sa difendersi sei peggio di un pedone e mezzo. Ottimo nel blitz, da evitare nelle partite lente.",
+"lines": [
+[
+"ag5",
+"Trappola: Ag5 e matto",
+"e4 e5 {Simmetria al centro.} Nf3 Nf6 {La Russa, per ora.} Nxe5 Nc6 {Lo Stafford: offri il pedone per sviluppo e trappole.} Nxc6 dxc6 {Apri la donna e l'alfiere c8.} d3 Bc5 {Punti f2.} Bg5 Nxe4 {Lasci la donna: è una trappola.} Bxd8 Bxf2+ {Il re ha una sola casa.} Ke2 Bg4# {Matto con tre pezzi leggeri.}"
+],
+[
+"e5-d3",
+"Trappola: e5 e d3",
+"e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 {Il cavallo entra al centro e guarda f2.} d3 Bc5 {Ignori l'attacco al cavallo.} dxe4 Bxf2+ {Devii il re: poi prendi la donna in d1.}"
+],
+[
+"e5-d4",
+"Trappola: e5 e d4",
+"e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d4 Qh4 {Minacci matto in f2.} g3 Nxg3 {Se prende il cavallo, perde la torre.} fxg3 Qe4+ {Scacco e torre h1 attaccata insieme.}"
+],
+[
+"cc3",
+"Trappola: Cc3 e Ac4",
+"e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3 Bc5 {Punti f2.} Bc4 Ng4 {Doppio attacco su f2.} O-O Qh4 {Minacci matto in h2.} h3 Nxf2 {Attacchi la donna e minacci lo scacco doppio in h3: posizione vinta.}"
+],
+[
+"ae2",
+"La difesa giusta: Ae2",
+"e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 {Prepari Cg4: se prende, si apre la colonna h.} O-O Ng4 {Punti f2 e h2.} h3 Qd6 {Minacci matto in h2. Se però il Bianco non arrocca e gioca c3, sta molto meglio lui.}"
+]
+]
+},
+{
+"id": "bu",
+"name": "Budapest",
+"side": "b",
+"extra": true,
+"rip": true,
+"cat": "nero",
+"nota": "Contro 1.d4 e 2.c4. Attivo e abbastanza solido: riprendi quasi sempre il pedone, il Bianco sta poco meglio.",
+"lines": [
+[
+"matto",
+"Trappola: matto in d3",
+"d4 Nf6 {Controlli e4.} c4 e5 {Il gambetto di Budapest.} dxe5 Ng4 {Attacchi il pedone e5.} Bf4 Nc6 {Secondo attaccante.} Nf3 Bb4+ {Scacco: vuoi il cavallo in d2.} Nbd2 Qe7 {Terzo attaccante su e5, e la donna guarda e2.} a3 Ngxe5 {Lasci l'alfiere in b4: se lo prende perde.} axb4 Nd3# {Matto soffocato: il pedone e2 è inchiodato.}"
+],
+[
+"af4",
+"Linea principale, Af4",
+"d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 e3 Ngxe5 {Pedone ripreso.} Be2 O-O {Re al sicuro.} O-O d6 {Liberi l'alfiere c8.}"
+],
+[
+"cf3",
+"Il Bianco gioca Cf3",
+"d4 Nf6 c4 e5 dxe5 Ng4 Nf3 Bc5 {Punti f2 e costringi e3, che chiude l'alfiere c1.} e3 Nc6 {Secondo attaccante su e5.} Be2 O-O {Arrocchi.} O-O Re8 {La torre preme su e5.} Nc3 Ngxe5 {Pedone ripreso, pezzi attivi.}"
+],
+[
+"e4",
+"Il Bianco allarga: e4",
+"d4 Nf6 c4 e5 dxe5 Ng4 e4 Nxe5 {Riprendi subito.} f4 Nec6 {Ti ritiri: i pedoni avanzati lasciano buchi.} Nf3 Bc5 {Impedisci l'arrocco corto.}"
+]
+]
+},
+{
+"id": "be",
+"name": "Benko",
+"side": "b",
+"extra": true,
+"rip": true,
+"cat": "nero",
+"nota": "Contro 1.d4 e 2.c4. Dai un pedone per pressione duratura sulle colonne a e b. Stockfish preferisce un po' il Bianco, ma il tuo gioco è semplice: conta la pazienza, non il matto.",
+"lines": [
+[
+"accettato",
+"Accettato con e4",
+"d4 Nf6 {Controlli e4.} c4 c5 {Sfidi d4.} d5 b5 {Il gambetto Benko.} cxb5 a6 {Vuoi aprire la colonna a.} bxa6 g6 {L'alfiere andrà in g7, sulla grande diagonale.} Nc3 Bxa6 {Riprendi: ora la colonna è tua.} e4 Bxf1 {Il re riprende e perde l'arrocco.} Kxf1 d6 {Fermi e5.} Nf3 Bg7 {Grande diagonale.} g3 O-O {Re al sicuro.} Kg2 Qb6 {Premi su b2. Poi le torri in a8 e b8.}"
+],
+[
+"fianchetto",
+"Fianchetto",
+"d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 Nf3 d6 {Fermi e5.} g3 Bg7 {Grande diagonale.} Bg2 O-O {Arrocchi.} O-O Nbd7 {Il cavallo va in b6, contro d5. Torre in b8.}"
+],
+[
+"b6",
+"Restituisce il pedone",
+"d4 Nf6 c4 c5 d5 b5 cxb5 a6 b6 Qxb6 {Pedone ripreso, donna attiva sulla colonna b.} Nc3 d6 {Controlli e5.} e4 g6 {Prepari il fianchetto.} Nf3 Bg7 {Struttura Benko senza pedone in meno.}"
+],
+[
+"e3",
+"Difesa con e3",
+"d4 Nf6 c4 c5 d5 b5 cxb5 a6 e3 axb5 {Cambi e apri la colonna a.} Bxb5 Qa5+ {Scacco che attacca anche l'alfiere.} Nc3 Bb7 {Premi su d5.}"
+]
+]
+},
+{
+"id": "ma",
+"name": "Marshall",
+"side": "b",
+"extra": true,
+"rip": true,
+"cat": "nero",
+"nota": "Contro la Spagnola, dopo 1.e4 e5. Solido: con un pedone in meno Stockfish lo valuta quasi pari. È lungo da ricordare ma l'attacco è vero.",
+"lines": [
+[
+"principale",
+"Attacco Marshall",
+"e4 e5 {Simmetria al centro.} Nf3 Nc6 {Difendi e5.} Bb5 a6 {Chiedi all'alfiere cosa vuole fare.} Ba4 Nf6 {Attacchi e4.} O-O Be7 {Prepari l'arrocco.} Re1 b5 {Ora e5 è minacciato davvero: scacci l'alfiere.} Bb3 O-O {Arrocchi prima di d6: è il segnale del Marshall.} c3 d5 {Il gambetto Marshall.} exd5 Nxd5 {Riprendi.} Nxe5 Nxe5 {Cambi.} Rxe5 c6 {Difendi il cavallo. Il Bianco ha un pedone, tu i pezzi più veloci.} d4 Bd6 {Scacci la torre guadagnando un tempo.} Re1 Qh4 {Minacci matto in h2.} g3 Qh3 {La donna resta accanto al re. Seguono Ag4 e le torri in e8.}"
+],
+[
+"d3",
+"Il Bianco non accetta: d3",
+"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 d3 dxe4 {Cambi.} dxe4 Qxd1 {Togli le donne: nessun problema per te.} Bxd1 Bb7 {Premi su e4. Pari.}"
+],
+[
+"h3",
+"Anti-Marshall: h3",
+"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 {Diagonale su e4.} d3 d5 {Spingi lo stesso.} exd5 Nxd5 {Pezzi attivi al centro.}"
+]
+]
+},
+{
+"id": "ni",
+"name": "Nimzo-Indiana",
+"side": "b",
+"extra": true,
+"rip": true,
+"cat": "nero",
+"nota": "Contro 1.d4 e 2.c4. Una delle difese più forti in assoluto: nessun pedone dato, controllo di e4 e gioco attivo.",
+"lines": [
+[
+"dc2",
+"Con Dc2",
+"d4 Nf6 {Controlli e4.} c4 e6 {Apri l'alfiere f8.} Nc3 Bb4 {Inchiodi il cavallo: il Bianco non può giocare e4.} Qc2 O-O {Re al sicuro.} a3 Bxc3+ {Cedi l'alfiere, ma sei più sviluppato.} Qxc3 d5 {Colpisci il centro.} Nf3 dxc4 {Attiri la donna.} Qxc4 b6 {Prepari Aa6, che guadagna un tempo.}"
+],
+[
+"e3",
+"Con e3",
+"d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O {Arrocchi.} Bd3 d5 {Al centro.} Nf3 c5 {Doppia pressione su d4.} O-O dxc4 {Fai muovere l'alfiere due volte.} Bxc4 cxd4 {Lasci al Bianco un pedone isolato.} exd4 b6 {L'alfiere in b7 bloccherà il pedone isolato.}"
+],
+[
+"a3",
+"Con a3",
+"d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ {Gli lasci i pedoni doppiati sulla colonna c.} bxc3 b6 {L'alfiere va sulla grande diagonale.} e3 Bb7 {Controlli e4.} Nf3 O-O {Arrocchi. Poi c5 e d6.}"
+],
+[
+"ag5",
+"Con Ag5",
+"d4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6 {Chiedi all'alfiere.} Bh4 c5 {Colpisci d4.} d5 d6 {Tieni chiuso il centro: i tuoi cavalli ci stanno bene.}"
+]
+]
+},
+{
+"id": "ca",
+"name": "Contro l’Alien",
+"side": "b",
+"extra": true,
+"rip": true,
+"cat": "contro",
+"nota": "Dopo 4…Cf6 nella Caro-Kann. Ricorda una mossa sola: 7…c5. Il tuo repertorio con 4…Af5 evita del tutto l'Alien.",
+"lines": [
+[
+"principale",
+"La confutazione: c5",
+"e4 c6 {Caro-Kann.} d4 d5 {Sfidi il centro.} Nc3 dxe4 {Cambi.} Nxe4 Nf6 {Sfidi il cavallo.} Ng5 h6 {Lo inviti a decidere.} Nxf7 Kxf7 {Prendi: il pezzo è buono.} Nf3 c5 {La mossa giusta: attacchi d4 prima che i suoi pezzi arrivino. Mai Ag4, per Ce5+.} Bc4+ e6 {Solo così. Con il re in e8 arriva Dd3.} Qe2 cxd4 {Riprendi anche il pedone.} Bd2 Nc6 {Sviluppi: hai un pezzo in più.}"
+],
+[
+"arrocco",
+"Il Bianco arrocca corto",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7 Nf3 c5 Bc4+ e6 Qe2 cxd4 O-O Bd6 {Togli e5 al cavallo e sviluppi.}"
+],
+[
+"dxc5",
+"Il Bianco prende c5",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7 Nf3 c5 dxc5 Qxd1+ {Via le donne: fine dell'attacco.} Kxd1 Bg4 {Inchiodi il cavallo al re: lo scacco in e5 non è più possibile.}"
+],
+[
+"ce5",
+"Scacco in e5",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7 Kxf7 Nf3 c5 Ne5+ Kg8 {Il re sta bene qui.} Bc4+ e6 {Chiudi la diagonale.} O-O cxd4 {Il pezzo in più resta tuo.}"
+]
+]
+},
+{
+"id": "cr",
+"name": "Contro il Martian",
+"side": "b",
+"extra": true,
+"rip": true,
+"cat": "contro",
+"nota": "Dopo 4…Af5, cioè proprio la Caro-Kann del tuo repertorio. Prendi il cavallo, sposta l'alfiere e non cambiarlo mai in d3.",
+"lines": [
+[
+"principale",
+"La difesa migliore: Af5",
+"e4 c6 {Caro-Kann.} d4 d5 {Sfidi il centro.} Nc3 dxe4 {Cambi.} Nxe4 Bf5 {La tua mossa di repertorio.} Ng5 Bg6 {Eviti guai su f7.} N1f3 h6 {Costringi il cavallo a decidere.} Ne6 fxe6 {Prendi: il pezzo è buono.} Ne5 Bf5 {L'alfiere resta a guardia di g6. Mai Dd5 o Cf6: arriva Cxg6.} g4 Bh7 {Ancora sulla stessa diagonale.} Bd3 Nf6 {Non cambiare in d3: dopo Dxd3 ci sarebbe matto in g6.} Ng6 Rg8 {Il cavallo fa paura ma non minaccia nulla. Hai un pezzo in più.}"
+],
+[
+"dh5",
+"Scacco in h5",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6 Ne5 Bf5 Qh5+ g6 {Pari e attacchi la donna.} Qf3 Nf6 {Pari il matto in f7 sviluppando.}"
+],
+[
+"ad3",
+"Ad3: non cambiare",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6 Ne5 Bf5 Bd3 Qxd4 {Prendi il pedone e attacchi il cavallo. Cambiare in d3 perderebbe, per il matto in g6.}"
+],
+[
+"ad3-subito",
+"Il Bianco gioca subito Ad3",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6 Bd3 Bxd3 {Qui sì che puoi cambiare, perché hai Da5+.} Qxd3 Qa5+ {Scacco: la donna sta per tornare a difendere.} Bd2 Qf5 {Difendi g6 e offri il cambio delle donne: con un pezzo in più ti conviene.}"
+],
+[
+"ch3",
+"Il Bianco si ritira",
+"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Nh3 Nf6 {Sviluppo normale. Il Bianco sta appena meglio, nessun pericolo.}"
+]
+]
+},
+{
+"id": "ce",
+"name": "Gambetti dopo 1.e4 e5",
+"side": "b",
+"extra": true,
+"rip": true,
+"cat": "contro",
+"nota": "Per quando rispondi 1…e5. La regola che vale quasi sempre: accetta, poi restituisci il pedone con d5.",
+"lines": [
+[
+"re",
+"Contro il Gambetto di Re",
+"e4 e5 {Simmetria al centro.} f4 exf4 {Accetti.} Nf3 d5 {Restituisci il pedone per liberare i pezzi.} exd5 Nf6 {Attacchi d5 sviluppando.} Bc4 Nxd5 {Pedone ripreso, f4 è ancora tuo.} O-O Be6 {Sostieni il cavallo e sviluppi. Stai meglio tu.}"
+],
+[
+"re-ab5",
+"Gambetto di Re con Ab5+",
+"e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 {Pari attaccando.} dxc6 Nxc6 {Sviluppi con un tempo.} d4 Bd6 {Difendi f4 e prepari l'arrocco.}"
+],
+[
+"re-ac4",
+"Gambetto di Re con Ac4",
+"e4 e5 f4 exf4 Bc4 Nf6 {Attacchi e4. Dh4+ non serve.} Nc3 c6 {Prepari d5.} Bb3 d5 {Colpisci il centro. Il pedone f4 resta tuo.}"
+],
+[
+"viennese",
+"Contro la Viennese",
+"e4 e5 Nc3 Nf6 {Attacchi e4.} f4 d5 {La risposta giusta. Prendere in f4 è un errore: arriva e5.} fxe5 Nxe4 {Cavallo al centro.} Nf3 Bc5 {Punti f2.} d4 Bb4 {Inchiodi il cavallo c3.} Bd2 c5 {Colpisci d4. Pari, con gioco attivo.}"
+],
+[
+"viennese-df3",
+"Viennese con Df3",
+"e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Nc6 {Sviluppi e guardi d4 ed e5.} Bb5 Nxc3 {Cambi.} dxc3 Qh4+ {Scacco.} g3 Qe4+ {Offri il cambio delle donne: l'attacco bianco finisce.}"
+],
+[
+"danese",
+"Contro il Danese",
+"e4 e5 d4 exd4 {Prendi.} c3 d5 {Non prendere in c3: con d5 spegni tutto.} exd5 Qxd5 {Donna attiva.} cxd4 Nc6 {Attacchi d4.} Nf3 Bg4 {Inchiodi il difensore.} Be2 Bb4+ {Sviluppi con scacco.} Nc3 Bxf3 {Togli il difensore di d4.} Bxf3 Qc4 {Impedisci l'arrocco e offri il cambio delle donne. Pari.}"
+],
+[
+"fegatello",
+"Contro il Fegatello",
+"e4 e5 Nf3 Nc6 {Difendi e5.} Bc4 Nf6 {Due Cavalli.} Ng5 d5 {Chiudi la diagonale dell'alfiere su f7.} exd5 Na5 {Non riprendere in d5: è lì che arriva Cxf7. Attacchi l'alfiere.} Bb5+ c6 {Dai un pedone per lo sviluppo.} dxc6 bxc6 {Attacchi di nuovo l'alfiere.} Bd3 Nd5 {Cavallo al centro, e scopri la donna sul cavallo g5.}"
+],
+[
+"halloween",
+"Contro l’Halloween",
+"e4 e5 Nf3 Nc6 Nc3 Nf6 {Quattro Cavalli.} Nxe5 Nxe5 {Prendi il cavallo: il pezzo è buono.} d4 Ng6 {Ti ritiri verso il tuo re.} e5 Ng8 {Sembra brutto, ma hai un pezzo in più e nessuna debolezza. Poi d6.}"
+],
+[
+"scozzese",
+"Contro il Gambetto Scozzese",
+"e4 e5 Nf3 Nc6 d4 exd4 {Prendi.} Bc4 Nf6 {Sviluppi e attacchi e4.} e5 d5 {Mossa chiave: contrattacchi l'alfiere invece di spostare il cavallo.} Bb5 Ne4 {Cavallo al centro. Pari.}"
+]
+]
+},
+{
+"id": "cv",
+"name": "Contro l’Evans",
+"side": "b",
+"extra": true,
+"rip": true,
+"cat": "contro",
+"nota": "Per quando all'Italiana rispondi con 3…Ac5. Accetta il pedone e ritirati in e7: eviti le inchiodature e resta tutto pari o meglio.",
+"lines": [
+[
+"d4",
+"Linea principale: d4",
+"e4 e5 {Simmetria al centro.} Nf3 Nc6 {Difendi e5.} Bc4 Bc5 {Sviluppi.} b4 Bxb4 {Accetti.} c3 Be7 {Ritirata sicura, senza inchiodature.} d4 Na5 {Attacchi l'alfiere: restituisci il pedone per togliergli il pezzo migliore.} Nxe5 Nxc4 {Hai la coppia degli alfieri.} Nxc4 d5 {Apri le linee per i tuoi alfieri. Pari.}"
+],
+[
+"db3",
+"Attacco a f7: Db3",
+"e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 Qb3 Nh6 {Unica buona difesa di f7.} d4 Na5 {Attacchi donna e alfiere insieme.} Qb5 Nxc4 {Togli l'alfiere pericoloso.}"
+],
+[
+"arrocco",
+"Il Bianco arrocca",
+"e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 O-O Nf6 {Sviluppi e attacchi e4. Hai un pedone in più.}"
+]
+]
+},
+{
+"id": "cm",
+"name": "Contro Smith-Morra",
+"side": "b",
+"extra": true,
+"rip": true,
+"cat": "contro",
+"nota": "Per quando giochi la Siciliana. Accetta il pedone, poi e6, a6 e b5: togli all'alfiere la diagonale di f7.",
+"lines": [
+[
+"principale",
+"Accetta, e6 e a6",
+"e4 c5 {Siciliana.} d4 cxd4 {Prendi.} c3 dxc3 {Accetti.} Nxc3 e6 {Chiudi subito la diagonale su f7.} Nf3 a6 {Togli b5 ai suoi pezzi.} Bc4 b5 {Scacci l'alfiere guadagnando spazio.} Bb3 Bb7 {Premi su e4. Hai un pedone in più.}"
+],
+[
+"ad3",
+"Il Bianco gioca Ad3",
+"e4 c5 d4 cxd4 c3 dxc3 Nxc3 e6 Nf3 a6 Bd3 Nc6 {Sviluppi.} O-O d6 {Controlli e5. Struttura solida.}"
+],
+[
+"danese",
+"Offre anche b2",
+"e4 c5 d4 cxd4 c3 dxc3 Bc4 cxb2 {Prendi anche questo.} Bxb2 e6 {Chiudi la diagonale: due pedoni in più.}"
+]
+]
+},
+{
+"id": "bw",
+"name": "Stafford, Lettone e altri",
+"side": "w",
+"extra": true,
+"rip": true,
+"cat": "contro",
+"nota": "Per quando giochi 1.e4 e il Nero parte all'attacco dopo 1…e5. Prendi il materiale e difenditi con calma.",
+"lines": [
+[
+"stafford",
+"Contro lo Stafford",
+"e4 {Centro.} e5 Nf3 {Attacchi e5.} Nf6 Nxe5 {Prendi.} Nc6 Nxc6 {Cambi: il pedone è buono.} dxc6 d3 {Difendi e4 con calma.} Bc5 Be2 {Copri g4. Mai Ag5: c'è Cxe4 e perdi.} h5 c3 {Prepari d4. Non arroccare subito: è quello che aspetta.}"
+],
+[
+"stafford-cg4",
+"Stafford con Cg4",
+"e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 Ng4 Bxg4 {Togli il pezzo d'attacco.} Qh4 g3 {Scacci la donna e chiudi f2.} Qxg4 Qxg4 {Cambi le donne.} Bxg4 Be3 {Finale con un pedone in più e nessun rischio.}"
+],
+[
+"lettone",
+"Contro il Lettone",
+"e4 e5 Nf3 f5 Nxe5 {Prendi: f5 ha indebolito il re.} Qf6 d4 {Sostieni il cavallo.} d6 Nc4 {Ti ritiri in una casa attiva.} fxe4 Nc3 {Attacchi e4 e punti d5.} Qg6 Ne3 {Guardi d5 e f5. Stai nettamente meglio.}"
+],
+[
+"elefante",
+"Contro l’Elefante",
+"e4 e5 Nf3 d5 exd5 {Prendi.} e4 Qe2 {Inchiodi il pedone e4: il cavallo non è in pericolo.} Nf6 d3 {Attacchi ancora e4.}"
+],
+[
+"elefante-ad6",
+"Elefante con Ad6",
+"e4 e5 Nf3 d5 exd5 Bd6 d4 {Apri il centro.} e4 Ne5 {Cavallo dominante, e resti con un pedone in più.}"
+],
+[
+"rousseau",
+"Contro il Rousseau",
+"e4 e5 Nf3 Nc6 Bc4 {Italiana.} f5 d4 {Contrattacchi al centro invece di prendere.} exd4 e5 {Pedone forte. Il Nero non può arroccare corto: la diagonale è tua.}"
+],
+[
+"damiano",
+"Contro la Damiano",
+"e4 e5 Nf3 f6 Nxe5 {Sacrifichi: il re nero è scoperto.} fxe5 Qh5+ {Scacco.} Ke7 Qxe5+ {Riprendi il primo pedone con scacco.} Kf7 Bc4+ {Il re continua a scappare: posizione vinta.}"
+]
+]
+},
+{
+"id": "dw",
+"name": "Englund, Budapest e altri",
+"side": "w",
+"extra": true,
+"rip": true,
+"cat": "contro",
+"nota": "Per quando giochi 1.d4. L'Englund arriva anche contro il tuo Sistema Londra; Budapest, Benko e Albin solo se giochi 2.c4.",
+"lines": [
+[
+"englund",
+"Contro l’Englund",
+"d4 {Centro.} e5 dxe5 {Prendi.} Nc6 Nf3 {Difendi e5.} Qe7 Bf4 {Difendi ancora.} Qb4+ Bd2 {Pari e attacchi la donna.} Qxb2 Nc3 {La mossa da ricordare. Ac3 sarebbe la trappola: perde per Ab4.} Bb4 Rb1 {Attacchi la donna.} Qa3 Nd5 {Minacci c7 e l'alfiere b4: vantaggio decisivo.}"
+],
+[
+"englund-d6",
+"Englund con d6",
+"d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 d6 exd6 {Prendi anche questo.} Qf6 Qc1 {Difendi insieme f4 e b2: il materiale resta tuo.}"
+],
+[
+"englund-f6",
+"Englund con f6",
+"d4 e5 dxe5 f6 e4 {Sviluppi invece di prendere: apri la strada alla donna.} fxe5 Qh5+ {Scacco: poi Dxe5+ e il Nero crolla.}"
+],
+[
+"budapest",
+"Contro il Budapest",
+"d4 Nf6 c4 {Prendi spazio.} e5 dxe5 {Accetti.} Ng4 Bf4 {Difendi e5.} Nc6 Nf3 {Difendi ancora.} Bb4+ Nbd2 {Eviti i pedoni doppiati.} Qe7 e3 {Lascia pure il pedone. Attento: dopo a3 non prendere in b4 se c'è Cd3 matto.} Ngxe5 Be2 {Arrocchi e hai la coppia degli alfieri in vista. Stai poco meglio.}"
+],
+[
+"benko",
+"Contro il Benko",
+"d4 Nf6 c4 c5 d5 {Prendi spazio.} b5 cxb5 {Accetti.} a6 bxa6 {Prendi anche questo.} g6 Nc3 {Sostieni d5 e prepari e4.} Bxa6 e4 {Centro. Perdi l'arrocco ma non importa.} Bxf1 Kxf1 {Riprendi con il re.} d6 g3 {Il re va in g2: arrocco fatto a mano, con un pedone in più.}"
+],
+[
+"albin",
+"Contro l’Albin",
+"d4 d5 c4 {Gambetto di Donna.} e5 dxe5 {Prendi.} d4 Nf3 {Attacchi d4. Non giocare e3: c'è una trappola con promozione a cavallo.} Nc6 g3 {L'alfiere in g2 punterà l'arrocco lungo del Nero.} Bg4 Bg2 {Grande diagonale.} Qd7 O-O {Re al sicuro.} O-O-O Qb3 {Attacchi b7. Stai meglio.}"
+]
+]
+}
+];
 const DAY=864e5, GAPS=[0,1,3,7,16,35,90], KEY='aperture-v1';
 const $=i=>document.getElementById(i), esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LINES={}, NOTE={};
@@ -301,7 +1256,7 @@ function hard(){const m={};for(const h of recent(30).sort((a,b)=>a.t-b.t))for(co
     const o=m[v.k]||(m[v.k]={i:e.i,p:e.p,n:0});o.n+=+e.n||0;if(e.w)o.w=String(e.w)}
   return Object.values(m).sort((a,b)=>b.n-a.n).slice(0,8)}
 const tally=i=>{let n=0,c=0;for(const h of Object.values(hist))for(const e of h.l||[])if(e.i===i){n+=+e.n||0;c+=+e.c||0}return{n,c}};
-const known=id=>!!prog[id], due=()=>Object.keys(LINES).filter(i=>!LINES[i].op.extra&&known(i)&&prog[i].due<=Date.now()).sort((a,b)=>prog[a].due-prog[b].due);
+const known=id=>!!prog[id], fuori=o=>!!o.extra&&!o.rip, due=()=>Object.keys(LINES).filter(i=>!fuori(LINES[i].op)&&known(i)&&prog[i].due<=Date.now()).sort((a,b)=>prog[a].due-prog[b].due);
 
 let mode='learn', L=LINES['it-pianissimo'], ply=0, view=0, errs=0, miss=0, hinted=false, sel=null, busy=false, over=false, queue=[], qi=0, qok=0, memo=false, timer=0, say=['',''], bad=false, shop=null, lastId='it-pianissimo', gtok=0, rt=false, note=null, won=null, PS=null, hintM=null, sure=false;
 const my=()=>L.op.side, turn=()=>L.game?L.fens[ply].split(' ')[1]===my():L.moves[ply]&&L.moves[ply].color===my();
@@ -388,11 +1343,14 @@ function panel(){const n=due().length;
   $('bar').querySelector('b').textContent=hide?L.op.name:L.name;
   $('bar').querySelector('small').textContent=hide?mode==='drill'?'Mosse difficili':'Variante a sorpresa':`${L.op.name}, ${my()==='w'?'Bianco':'Nero'}`;
   if($('sheet').open)sheet();if($('stats').open)stats()}
+const CATS=[['rep','Repertorio','Le tue aperture di base. Entrano nel ripasso e danno i suggerimenti in partita.'],['att','Gambetti','Attacco con il Bianco. Quelli che impari entrano nel ripasso.'],['nero','Forti col Nero','Difese attive e aggressive. Siciliana ed Est-Indiana restano fuori dal ripasso, le altre ci entrano quando le impari.'],['contro','Contrastarli','Come rispondere a chi attacca subito. Quelle che impari entrano nel ripasso.'],['altre','Altre','Da conoscere, fuori dal ripasso.']];
 function sheet(){const o=shop,k=o.ids.filter(known).length;
-  $('ops').innerHTML=[['Il tuo repertorio',0],['Da conoscere, fuori dal ripasso',1]].map(([h,k])=>`<h3>${h}</h3><div class="og">${DATA.filter(x=>!!x.extra===!!k).map(x=>`<button data-o="${x.id}" aria-pressed="${x===o}">${x.name}<small>${x.side==='w'?'Bianco':'Nero'}</small></button>`).join('')}</div>`).join('');
+  const ct=o.cat||'rep';
+  $('cats').innerHTML=CATS.map(([c,h])=>`<button data-c="${c}" aria-pressed="${c===ct}">${h}</button>`).join('');
+  $('ops').innerHTML=`<p class="cd">${CATS.find(c=>c[0]===ct)[2]}</p><div class="og">${DATA.filter(x=>(x.cat||'rep')===ct).map(x=>`<button data-o="${x.id}" aria-pressed="${x===o}">${x.name}<small>${x.side==='w'?'Bianco':'Nero'}</small></button>`).join('')}</div>${o.nota?`<p class="onot"><b>${o.name}.</b> ${o.nota}</p>`:''}`;
   $('all').textContent=`Allenati a memoria (${k} su ${o.ids.length} imparate)`;
   $('list').innerHTML=o.ids.map(i=>{const p=prog[i],d=p&&Math.ceil((p.due-Date.now())/DAY),y=tally(i);
-    return `<button data-l="${i}" aria-current="${LINES[i]===L&&mode==='learn'}"><span>${esc(LINES[i].name)}<br><small>${o.extra?(p?'Vista':'Da vedere'):!p?'Da imparare':d<=0?'Da ripassare ora':d===1?'Ripasso entro domani':`Ripasso tra ${d} giorni`}${y.n?`<br>${y.c} giuste su ${y.n} prove`:''}</small></span><span class="dots" role="img" aria-label="Livello ${p?p.box:0} su 6">${GAPS.slice(1).map((_,k)=>`<i class="${p&&p.box>k?'on':''}"></i>`).join('')}</span></button>`}).join('')
+    return `<button data-l="${i}" aria-current="${LINES[i]===L&&mode==='learn'}"><span>${esc(LINES[i].name)}<br><small>${fuori(o)?(p?'Vista':'Da vedere'):!p?'Da imparare':d<=0?'Da ripassare ora':d===1?'Ripasso entro domani':`Ripasso tra ${d} giorni`}${y.n?`<br>${y.c} giuste su ${y.n} prove`:''}</small></span><span class="dots" role="img" aria-label="Livello ${p?p.box:0} su 6">${GAPS.slice(1).map((_,k)=>`<i class="${p&&p.box>k?'on':''}"></i>`).join('')}</span></button>`}).join('')
     +'<footer>Varianti, bot e revisione con <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js 17.1</a> (GPLv3). <a href="licenze.html">Licenze</a>. Aperture e problemi: <a href="https://database.lichess.org/#puzzles">Lichess</a>, CC0. Pezzi Classici di <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard">Cburnett e Rfc1394</a>, CC BY-SA 3.0, con id modificati; Staunty di <a href="https://github.com/lichess-org/lila/blob/master/COPYING.md">sadsnake1</a>, CC BY-NC-SA 4.0. Regole: chess.js.</footer>'}
 function stats(){const h=recent(30),n=h.reduce((a,x)=>a+(+x.n||0),0),c=h.reduce((a,x)=>a+(+x.c||0),0);
   const day={};for(const x of Object.values(hist))day[x.d]=(day[x.d]||0)+(+x.n||0)+(+x.g||0)+(x.z?.length||0);
@@ -409,7 +1367,7 @@ function stats(){const h=recent(30),n=h.reduce((a,x)=>a+(+x.n||0),0),c=h.reduce(
     $('vs').textContent=by.bot?sum(by.bot):'Nessuna partita ancora.';$('vo').innerHTML=['cc','li','pg'].filter(s=>by[s]).map(s=>`<span style="display:block;margin-bottom:8px"><b style="color:var(--ink)">${SRC[s]}</b><br>${sum(by[s])}</span>`).join('')||'Nessuna partita ancora.'}
   $('pzt').textContent=PS.n?`Punteggio ${PS.r}, massimo ${PS.best}. ${PS.ok} risolti su ${PS.n} (${Math.round(PS.ok/PS.n*100)}%).`:'Nessun problema ancora. Tocca Problemi per iniziare.';
   $('pzg').innerHTML=pGraph();$('pzo').hidden=!PS.n;
-  $('by').innerHTML=DATA.filter(o=>!o.extra).map(o=>{const m=o.ids.filter(known).length;return `<div><b>${o.name}</b><span>${m} su ${o.ids.length} imparate</span><u><i style="width:${m/o.ids.length*100}%"></i></u></div>`}).join('')}
+  $('by').innerHTML=DATA.filter(o=>!o.extra||o.rip&&o.ids.some(known)).map(o=>{const m=o.ids.filter(known).length;return `<div><b>${o.name}</b><span>${m} su ${o.ids.length} imparate</span><u><i style="width:${m/o.ids.length*100}%"></i></u></div>`}).join('')}
 // Riallena singole posizioni, senza toccare le date del ripasso.
 function drill(q){queue=q;qi=qok=0;drillAt()}
 function drillAt(){const e=queue[qi];start(e.i,'drill');clearTimeout(timer);ply=view=e.p;busy=false;
@@ -428,8 +1386,8 @@ function step(){if(ply>=L.moves.length)return finish();
   else{const m=L.moves[ply];if(guided()&&ply>1)tell(`${num(ply)}${fig(m.san)}`,NOTE[m.k]||'');draw()}}
 let doneAt=0;
 function finish(){over=true;doneAt=Date.now();clearTimeout(timer);const p=prog[L.id];
-  if(guided()){log(h=>{h.g++});if(!p)save(L.id,0,Date.now());tell('Variante completata','Ora rifalla a memoria, senza freccia.');$('go').textContent='Rifalla a memoria'}
-  else{logRun(!errs);if(L.op.extra){save(L.id,errs?0:Math.min(6,(p?p.box:0)+1),Date.now());tell(errs?errs===1?'Un errore':`${errs} errori`:'Tutto giusto',`${L.name}, ${L.op.name}.`)}
+  if(guided()){log(h=>{h.g++});if(!p)save(L.id,0,Date.now());{const f=L.moves.at(-1);tell('Variante completata',`${NOTE[f.k]?NOTE[f.k]+' ':''}Ora rifalla a memoria, senza freccia.`)};$('go').textContent='Rifalla a memoria'}
+  else{logRun(!errs);if(fuori(L.op)){save(L.id,errs?0:Math.min(6,(p?p.box:0)+1),Date.now());tell(errs?errs===1?'Un errore':`${errs} errori`:'Tutto giusto',`${L.name}, ${L.op.name}.`)}
     else if(errs){save(L.id,0,Date.now()+6e5);tell(errs===1?'Un errore':`${errs} errori`,`${L.name}. Torna nel ripasso tra 10 minuti.`)}
     else if(!p||p.due<=Date.now()){const b=Math.min(6,(p?p.box:0)+1);save(L.id,b,Date.now()+GAPS[b]*DAY);tell('Tutto giusto',`${L.name}. Prossimo ripasso tra ${GAPS[b]===1?'un giorno':GAPS[b]+' giorni'}.`)}
     else tell('Tutto giusto',`${L.name}. Il prossimo ripasso resta in programma.`);
@@ -457,6 +1415,7 @@ $('hint').onclick=()=>{if(!hinted&&!miss){errs++;logMiss()}hinted=true;const m=L
 $('prev').onclick=()=>{if(view){view--;sel=null;draw()}};$('next').onclick=()=>{if(view<(rt?L.moves.length:ply)){view++;draw()}};
 $('bar').onclick=()=>{if(busyNet())return;if(mode==='net')return openNet();if(L.game)return mode==='why'?wExit():mode==='pz'?L.m>=0?openMap():openPz():mode==='rev'?openSum():playTab();shop=L.op;sheet();dlg('sheet')};
 $('shut').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
+$('cats').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c){shop=DATA.find(o=>(o.cat||'rep')===c);sheet()}};
 $('ops').onclick=e=>{const o=DATA.find(o=>o.id===e.target.closest('[data-o]')?.dataset.o);if(o){shop=o;sheet();$('all').scrollIntoView({block:'nearest'})}};
 $('all').onclick=()=>{$('sheet').close();train(shop)};
 $('tabs').onclick=e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(m&&busyNet())return;if(m&&!['stats','play','games'].includes(m))shutAll();if(m==='games')openGames();if(m==='learn'){start(lastId,'learn');if(wide()){shop=L.op;sheet();dlg('sheet')}}if(m==='train')train(LINES[lastId].op);if(m==='play')playTab();if(m==='pz')pTab();if(m==='review')review();if(m==='stats'){stats();dlg('stats')}};
