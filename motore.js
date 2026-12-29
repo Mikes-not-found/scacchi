@@ -57,9 +57,9 @@ async function botMove(eng,bot,fen,ply,book,lines){
 const uci=u=>({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
 
 // Valutazione di una posizione: {c punteggio Bianco, b mossa migliore, s seconda scelta, v seguito}
-async function judge(eng,fen,prio=0){const c=new root.Chess(fen);
+async function judge(eng,fen,prio=0,o0={ms:320,depth:16,multi:2}){const c=new root.Chess(fen);
   if(c.isCheckmate())return{c:c.turn()==='w'?-1e4:1e4};if(c.isStalemate()||c.isInsufficientMaterial())return{c:0};
-  const r=await eng.go(fen,{ms:320,depth:16,multi:2},prio),a=r.lines[0],o={c:a.cp,b:a.pv[0],v:a.pv.slice(0,8).join(' ')};if(r.lines[1])o.s=r.lines[1].cp;return o}
+  const r=await eng.go(fen,o0,prio),a=r.lines[0],o={c:a.cp,b:a.pv[0],v:a.pv.slice(0,8).join(' ')};if(r.lines[1])o.s=r.lines[1].cp;return o}
 
 const CLASS={brill:['Geniale','!!','#0f8f8a'],great:['Ottima','!','#2f6fc0'],best:['Migliore','★','#2f8a3e'],exc:['Eccellente','✓','#2f8a3e'],good:['Buona','✓','#67863f'],book:['Teoria','≡','#96692f'],only:['Obbligata','→','#777'],
   inacc:['Imprecisione','?!','#a87700'],mist:['Errore','?','#cc6410'],miss:['Occasione persa','✕','#cf4a26'],blun:['Errore grave','??','#c81f3a']};

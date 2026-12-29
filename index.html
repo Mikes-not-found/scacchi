@@ -154,6 +154,8 @@ dialog h3{font:700 18px/1.2 Gabarito,Figtree,sans-serif;margin:0 0 8px}
 #gr{position:relative;height:110px;background:#17191a;border-radius:12px;overflow:hidden;touch-action:manipulation;cursor:pointer}#gr svg{width:100%;height:100%;display:block}#gr i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;border:1.5px solid #fff}
 #cnt{display:grid;grid-template-columns:44px 1fr 44px;gap:6px 8px;align-items:center;text-align:center}#cnt span{display:flex;gap:8px;align-items:center;justify-content:center}#cnt b{font-size:18px}
 #ml{display:grid;grid-template-columns:34px 1fr 1fr;gap:0 6px;align-items:center}#ml button{display:flex;gap:6px;align-items:center;text-align:left;padding:0 6px;min-height:44px}#ml em{font-style:normal;color:var(--mut)}#ml .bd{width:18px;height:18px}
+#esl{display:grid;gap:26px;align-content:start;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 24px!important}#esl h3{margin-bottom:10px}.wt{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.wt i{display:block;height:100%;width:0;background:var(--hi);transition:width .2s}.zn{padding:11px 0;border-bottom:1px solid var(--line)}.zn b{display:block;font-size:18px}.zn span{font-size:15px;line-height:1.35;color:var(--mut)}
+.esb{display:grid;grid-template-columns:28px 1fr 16px;gap:14px;align-items:center;width:100%;min-height:64px;padding:8px 14px;margin:4px 0 14px;text-align:left;background:var(--sel);border-radius:12px}.esb[hidden]{display:none}.esb b{display:block;font-size:17px}.esb small{font:400 15px/1.3 Figtree,sans-serif;color:var(--mut)}.esb .ic{width:26px;height:26px;color:var(--hi)}.esb .cv{width:16px;height:16px;color:var(--mut)}#mpe{width:auto;margin:10px 16px;min-height:56px}
 #wait{height:10px;border-radius:5px;background:var(--line);overflow:hidden}#wait i{display:block;height:100%;background:var(--d);transition:width .2s}
 footer{color:var(--mut);font-size:13px;padding-top:16px}footer a{color:inherit}
 /* Menu di gioco: righe, non riquadri tutti uguali */
@@ -195,7 +197,7 @@ dialog{position:fixed;inset:0 0 0 auto;width:var(--pw);max-width:none;height:100
 </style>
 <dialog id="sheet" aria-labelledby="st"><div class="hd"><div><h2 id="st">Scegli un'apertura</h2><button id="shut" style="padding:0 12px">Chiudi</button></div></div><div id="shop"><div id="cats" role="group" aria-label="Categoria"></div><div id="ops" role="group" aria-label="Apertura"></div><button id="all"></button><div id="list"></div></div></dialog>
 <dialog id="home" aria-labelledby="ht"><div class="hd"><div><h2 id="ht">Gioca</h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div id="hm"></div></dialog>
-<dialog id="gms" aria-labelledby="gt"><div class="hd"><div><h2 id="gt">Le tue partite</h2><button data-x style="padding:0 12px">Chiudi</button></div><div id="gmv" class="seg" role="group" aria-label="Vista"><button data-w="mine">Analizzate</button><button data-w="cc">chess.com</button><button data-w="li">Lichess</button><button data-w="pgn">PGN</button></div></div><div id="gl"><div id="gm-mine"><div id="gmf" class="fl" role="group" aria-label="Provenienza"></div><div id="old"></div></div><div id="gm-cc"></div><div id="gm-li"><button id="lib">Aggiorna da Lichess</button><p class="nt" id="lim" role="status"></p><div id="lil"></div></div><div id="gm-pgn"><p class="zp" style="margin-top:0">Incolla il testo di una partita, o apri un file .pgn anche con molte partite.</p><textarea id="pgt" rows="5" aria-label="Testo PGN" spellcheck="false" placeholder="1. e4 e5 2. Nf3 Nc6…"></textarea><button id="pgb">Apri un file .pgn</button><input type="file" id="pgf" accept=".pgn,.txt,text/plain,application/x-chess-pgn" hidden><div id="pgr"></div></div></div></dialog>
+<dialog id="gms" aria-labelledby="gt"><div class="hd"><div><h2 id="gt">Le tue partite</h2><button data-x style="padding:0 12px">Chiudi</button></div><div id="gmv" class="seg" role="group" aria-label="Vista"><button data-w="mine">Analizzate</button><button data-w="cc">chess.com</button><button data-w="li">Lichess</button><button data-w="pgn">PGN</button></div></div><div id="gl"><button class="esb" id="gme"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500M12 8v4.500l3 1.800"/></svg><span><b>Impara dai tuoi errori</b><small></small></span><svg viewBox="0 0 24 24" class="ic cv" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div id="gm-mine"><div id="gmf" class="fl" role="group" aria-label="Provenienza"></div><div id="old"></div></div><div id="gm-cc"></div><div id="gm-li"><button id="lib">Aggiorna da Lichess</button><p class="nt" id="lim" role="status"></p><div id="lil"></div></div><div id="gm-pgn"><p class="zp" style="margin-top:0">Incolla il testo di una partita, o apri un file .pgn anche con molte partite.</p><textarea id="pgt" rows="5" aria-label="Testo PGN" spellcheck="false" placeholder="1. e4 e5 2. Nf3 Nc6…"></textarea><button id="pgb">Apri un file .pgn</button><input type="file" id="pgf" accept=".pgn,.txt,text/plain,application/x-chess-pgn" hidden><div id="pgr"></div></div></div></dialog>
 <dialog id="syn" aria-labelledby="yh"><div class="hd"><div><h2 id="yh">PC e telefono</h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div class="in" id="yc" style="padding:0 16px 24px"></div></dialog>
 <dialog id="imp" aria-labelledby="ih"><div class="hd"><div><h2 id="ih">Porta qui i tuoi progressi</h2></div></div><div class="in" style="padding:0 16px 16px"><p id="imt" style="margin:0"></p></div><div class="ft"><button class="alt" id="imn">No</button><button class="big" id="imy">Importa</button></div></dialog>
 <dialog id="net" aria-labelledby="nh"><div class="hd"><div><h2 id="nh">Gioca online</h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div class="in" id="nb"></div></dialog>
@@ -207,8 +209,9 @@ dialog{position:fixed;inset:0 0 0 auto;width:var(--pw);max-width:none;height:100
 <section><h3>Animazioni</h3><div class="pick t" id="an"></div></section>
 <section id="tgs"></section>
 <section><h3><label for="uname">Il tuo nome</label></h3><input id="uname" maxlength="20" autocomplete="off" placeholder="Tu"></section><section><h3>PC e telefono</h3><p class="nt" id="ys" role="status" style="margin:0 0 10px"></p><button class="yk" id="yb"></button></section><section><h3>Copia di sicurezza</h3><div class="bk"><button id="bkx">Esporta</button><button id="bki">Importa</button></div><input type="file" id="bkf" accept="application/json,.json" hidden><p class="nt" id="bkm" role="status">Un file con tutti i tuoi progressi, da tenere da parte.</p></section><button id="reset">Ripristina le impostazioni iniziali</button></div></dialog>
-<dialog id="pzm" aria-labelledby="mpn"><div class="hd"><div><h2 id="mpn">Problemi</h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div id="mpc"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#gm-guida"/></svg><div><p id="mpt"></p><ol id="mph" hidden></ol><button id="mpb">Come si affronta</button></div></div><div id="mpo"><div id="mpw" tabindex="0" role="region" aria-label="Mappa di tutte le tappe"></div><button id="mpt2" hidden><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg>Torna alla tua tappa</button></div><button id="ymap" hidden></button><div id="mps"></div><div class="ft"><button class="alt" id="mpl" aria-label="Analisi e temi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3.500 6h1M3.500 12h1M3.500 18h1"/></svg></button><button class="big" id="mpg"></button></div></dialog>
+<dialog id="pzm" aria-labelledby="mpn"><div class="hd"><div><h2 id="mpn">Problemi</h2><button data-x style="padding:0 12px">Chiudi</button></div></div><div id="mpc"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#gm-guida"/></svg><div><p id="mpt"></p><ol id="mph" hidden></ol><button id="mpb">Come si affronta</button></div></div><div id="mpo"><div id="mpw" tabindex="0" role="region" aria-label="Mappa di tutte le tappe"></div><button id="mpt2" hidden><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg>Torna alla tua tappa</button></div><button class="esb" id="mpe" hidden><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500M12 8v4.500l3 1.800"/></svg><span><b>Impara dai tuoi errori</b><small></small></span><svg viewBox="0 0 24 24" class="ic cv" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button id="ymap" hidden></button><div id="mps"></div><div class="ft"><button class="alt" id="mpl" aria-label="Analisi e temi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3.500 6h1M3.500 12h1M3.500 18h1"/></svg></button><button class="big" id="mpg"></button></div></dialog>
 <dialog id="pzd" aria-labelledby="zt"><div class="hd"><div><h2 id="zt">Problemi</h2><button data-x style="padding:0 12px">Chiudi</button></div><div id="pzv" role="group" aria-label="Vista"><button data-w="ana">Analisi</button><button data-w="tem">Scegli il tema</button></div></div><div class="in" id="pzl" style="overflow-y:auto;overscroll-behavior:contain;padding:0 16px 24px"></div></dialog>
+<dialog id="esd" aria-labelledby="eh"><div class="hd"><div><h2 id="eh">Dalle tue partite</h2><button data-x style="padding:0 12px">Chiudi</button></div><div id="esv" class="seg" role="group" aria-label="Vista"><button data-w="err">Errori</button><button data-w="ape">Aperture</button></div></div><div class="in" id="esl"></div></dialog>
 <dialog id="stats" aria-labelledby="pt"><div class="hd"><div><h2 id="pt">I tuoi progressi</h2><button id="shut2" style="padding:0 12px">Chiudi</button></div></div><div class="in"><div id="kpi"></div><section><h3>Problemi</h3><p id="pzt"></p><div id="pzg"></div><button id="pzo">Apri l’analisi dei problemi</button></section><section><h3>Mosse che sbagli di più</h3><div id="hard"></div></section><section><h3>Contro persone, partite analizzate</h3><p id="vo"></p></section><section><h3>Contro i bot</h3><p id="vs"></p></section><section><h3>Varianti e problemi al giorno</h3><div id="cal"></div></section><section><h3>Per apertura</h3><div id="by"></div></section></div></dialog>
 <script src="chess.js"></script>
 <script src="motore.js"></script>
@@ -1318,7 +1321,7 @@ const wide=()=>matchMedia('(min-width:860px) and (min-height:560px) and (min-asp
 // Su schermo largo le finestre stanno nel pannello di destra e non bloccano la scacchiera.
 const shutAll=x=>{for(const d of document.querySelectorAll('dialog[open]'))if(d.id!==x)d.close()};
 function dlg(id){shutAll(id);const d=$(id);if(!d.open){wide()?d.show():d.showModal();d.focus({preventScroll:true});const s=d.querySelector('.in,#shop,#hm,#gl');if(s)s.scrollTop=0}tabsUI()}
-const HOLD={stats:'stats',home:'play',play:'play',net:'play',gms:'games',sum:'games',pzd:'pz',pzm:'pz',sheet:'learn',set:'set',syn:'set',sp:'set'};
+const HOLD={stats:'stats',home:'play',play:'play',net:'play',gms:'games',sum:'games',pzd:'pz',pzm:'pz',sheet:'learn',esd:'games',set:'set',syn:'set',sp:'set'};
 function tabsUI(n=due().length){const o=document.querySelector('dialog[open]'),pz=L.pz||L.back?.pz,on=o&&HOLD[o.id]||(pz?'pz':L.game?over?'games':'play':mode==='review'?'review':'learn');
   $('tb').innerHTML=[['play','Gioca'],['games','Partite'],['pz','Problemi'],['learn','Impara'],['review','Ripasso'],['stats','Progressi']].map(([k,x])=>`<button data-m="${k}" aria-pressed="${k===on}">${ic(k)}<span>${x}</span>${k==='review'&&n?`<em>${n}</em>`:''}</button>`).join('');
   $('me').innerHTML=ic('set')+'<span>Impostazioni</span>';$('me').setAttribute('aria-pressed',on==='set')}
@@ -1336,6 +1339,7 @@ $('board').addEventListener('pointerdown',()=>{if(wide()&&!$('net')?.open)shutAl
 addEventListener('keydown',e=>{if(e.key==='Escape'&&wide()){const d=document.querySelector('dialog[open]');if(d&&d.id!=='net')d.close()}});
 function panel(){const n=due().length;
   tabsUI(n);
+  if(L.es){$('bar').querySelector('b').textContent='Dai tuoi errori';$('bar').querySelector('small').textContent=`Contro ${L.name}, mossa ${Math.floor(L.es.e.p/2)+1}`;$('bar').lastChild.textContent='Elenco';if($('stats').open)stats();return}
   if(L.pz||L.back?.pz){$('bar').querySelector('b').textContent=L.pz?L.m>=0?`Tappa ${L.m%TAPPE+1} di ${TAPPE}`:`Livello ${PS.r}`:'Prova la posizione';$('bar').querySelector('small').textContent=L.pz?L.m>=0?`${L.m%TAPPE===8&&L.m>TAPPE&&!over?'Tema a sorpresa':THEMI[L.th][0]}, livello ${PS.r}`:over&&L.why?L.why:`${pName(pcfg.th)}${PS.run>1?`, ${PS.run} di fila`:''}`:'Muovi tu, per entrambi i colori';$('bar').lastChild.textContent=L.pz?L.m>=0?'Mappa':'Analisi e temi':'Esci';if($('stats').open)stats();return}
   if(L.game){$('bar').querySelector('b').textContent=mode==='why'?'Prova la posizione':mode==='rev'?'Revisione':`${L.name} (${L.bot.elo})`;if(mode==='net'&&NG){$('bar').querySelector('small').textContent=L.net.label;$('bar').lastChild.textContent='Online';return}$('bar').querySelector('small').textContent=mode==='why'?'Muovi tu, per entrambi i colori':mode==='rev'?`${L.src&&L.src!=='PGN'?L.src+', c':'C'}ontro ${L.name} (${L.bot.elo})${L.res?.t?', '+L.res.t:''}`:gOpening();$('bar').lastChild.textContent=mode==='why'?'Esci':mode==='rev'?'Riepilogo':'Nuova';if($('stats').open)stats();return}
   $('bar').lastChild.textContent='Cambia';
@@ -1413,7 +1417,7 @@ $('go').onclick=()=>{const t=$('go').textContent;
 $('redo').onclick=()=>mode==='drill'?drill(queue):start(L.id,mode,memo);
 $('hint').onclick=()=>{if(!hinted&&!miss){errs++;logMiss()}hinted=true;const m=L.moves[ply];tell(`La mossa è ${fig(m.san)}`,NOTE[m.k]||'');draw()};
 $('prev').onclick=()=>{if(view){view--;sel=null;draw()}};$('next').onclick=()=>{if(view<(rt?L.moves.length:ply)){view++;draw()}};
-$('bar').onclick=()=>{if(busyNet())return;if(mode==='net')return openNet();if(L.game)return mode==='why'?wExit():mode==='pz'?L.m>=0?openMap():openPz():mode==='rev'?openSum():playTab();shop=L.op;sheet();dlg('sheet')};
+$('bar').onclick=()=>{if(busyNet())return;if(mode==='net')return openNet();if(L.game)return mode==='why'?wExit():mode==='pz'?L.es?openEs('err'):L.m>=0?openMap():openPz():mode==='rev'?openSum():playTab();shop=L.op;sheet();dlg('sheet')};
 $('shut').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
 $('cats').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c){shop=DATA.find(o=>(o.cat||'rep')===c);sheet()}};
 $('ops').onclick=e=>{const o=DATA.find(o=>o.id===e.target.closest('[data-o]')?.dataset.o);if(o){shop=o;sheet();$('all').scrollIntoView({block:'nearest'})}};
@@ -1462,7 +1466,7 @@ $('sq').addEventListener('click',e=>{if(e.detail===0){const s=e.target.closest('
 const {BOTS,CLASS,BAD}=Motore, GKEY='aperture-partite-v1', CKEY='aperture-incorso', PKEY='aperture-bot';
 let NG=null, games={}, pcol=null, book=null, cfg={bot:'p',op:'',col:'w'}, load=0, EV=new Map();
 try{games=JSON.parse(localStorage.getItem(GKEY))||{}}catch{} try{Object.assign(cfg,JSON.parse(localStorage.getItem(PKEY))||{})}catch{}
-const gkeep=()=>{try{const k=Object.keys(games).sort((a,b)=>games[b].t-games[a].t).slice(0,400);localStorage.setItem(GKEY,JSON.stringify(Object.fromEntries(k.map(i=>[i,games[i]]))))}catch{}};
+const gkeep=()=>{try{const k=Object.keys(games).sort((a,b)=>games[b].t-games[a].t).slice(0,400);const w=n=>localStorage.setItem(GKEY,JSON.stringify(Object.fromEntries(k.map((i,j)=>{if(j<n)return[i,games[i]];const{ev,...g}=games[i];return[i,g]}))));for(const n of[400,120,40,0])try{w(n);break}catch{}}catch{}};
 const loadCur=()=>{try{return JSON.parse(localStorage.getItem(CKEY))}catch{return null}};
 const saveCur=()=>{try{L.game&&!L.res&&L.moves.length?localStorage.setItem(CKEY,JSON.stringify({bot:L.bot.id,op:L.oid,side:my(),san:L.moves.map(m=>m.san).join(' '),help:L.help})):localStorage.removeItem(CKEY)}catch{}};
 const eng=new Motore.Engine(Motore.browser(p=>{load=p;if(L.game&&!over&&busy)draw()}));
@@ -1563,7 +1567,7 @@ function gText(){if(mode==='net')return nText();if(mode==='pz')return pText();if
   const c=new Chess(L.fens[ply]),d=Motore.mat(c,my());if(c.isCheck())return[oops?'Sei sotto scacco':'Scacco! Tocca a te',oops||ckText()];return['Tocca a te',mlast()||'Muovi il primo pezzo.']}
 const mlast=()=>{const i=L.moves.length-1;return i<0?'':`Ultima mossa: ${num(i)}${fig(L.moves[i].san)}.`};
 function bar(e){if(!e)return;$('pg').firstChild.style.transform=`scaleX(${Motore.win(e.c)/100})`;
-    const x=$('pg').lastChild,up=e.c>=0,v=Math.abs(e.c)>9000?(Math.abs(e.c)>9999?'#':'M'+Math.ceil((1e4-Math.abs(e.c))/2)):(e.c>0?'+':e.c<0?'−':'')+(Math.abs(e.c)/100).toFixed(1).replace('.',',');x.textContent=v;x.style.cssText=up?'left:0;color:#23142b':'right:0;color:#fff';}
+    const x=$('pg').lastChild,up=e.c>=0,v=Math.abs(e.c)>9000?(Math.abs(e.c)>9999?'#':'M'+(1e4-Math.abs(e.c))):(e.c>0?'+':e.c<0?'−':'')+(Math.abs(e.c)/100).toFixed(1).replace('.',',');x.textContent=v;x.style.cssText=up?'left:0;color:#23142b':'right:0;color:#fff';}
 // "Perché?": parte dalla posizione prima della mossa, col seguito del motore. Si può deviare muovendo i pezzi.
 function why(){const i=view-1,g=L,E=g.ev[i],w={game:true,id:'why',name:g.name,bot:g.bot,oid:g.oid,op:g.op,back:g,at:view,played:g.moves[i],moves:[],fens:[g.fens[i]],val:{},res:null};
   g.fens.forEach((f,k)=>w.val[f]=g.ev[k]);const c=new Chess(g.fens[i]);for(const u of (E.v||E.b||'').split(' ')){try{const m=c.move(Motore.uci(u));w.moves.push(m);w.fens.push(m.after)}catch{break}}
@@ -1629,9 +1633,9 @@ function pgnItem(p,side){const R=hdr(p,'Result')||/(1-0|0-1|1\/2-1\/2)\s*$/.exec
   const lc=/lichess\.org\/(\w{8})/.exec(hdr(p,'Site')+' '+hdr(p,'Link'))?.[1],cs=/chess\.com/i.test(hdr(p,'Site')+hdr(p,'Link'));
   return{id:lc?'li'+lc:l&&cs?'cc'+l:(cs?'cc-':'pg')+h.toString(36),t:Number.isFinite(t)?t:Date.now(),side,r:R==='1-0'?side==='w'?'v':'p':R==='0-1'?side==='b'?'v':'p':'n',why:TERM.find(a=>a[0].test(x))?.[1]||(R?'':'partita senza risultato'),who:{n:hdr(p,k)||'Avversario',e:hdr(p,k+'Elo')||'?'},tc:tcName(hdr(p,'TimeControl')),op:opName(p),pgn:p}}
 const extRow=(x,i)=>{const g=games[x.id],a=g?.acc?.[g.side];return`<button class="zr" data-e="${i}"><i class="${x.r==='v'?'k':x.r==='p'?'b':'d'}"></i><span>${WIN[x.r]} contro ${esc(x.who.n)} (${esc(x.who.e)})<small>${[x.op,x.side==='w'?'Bianco':'Nero',x.tc].filter(Boolean).map(esc).join(', ')}</small></span><em>${new Date(x.t).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}${typeof a==='number'?`<br><b>${nm(a)}</b>`:''}</em></button>`};
-function extOpen(x){if(!games[x.id]){let san='';try{const c=new Chess();c.loadPgn(x.pgn);san=c.history().join(' ')}catch{}if(!san)return false;
-    const d={t:x.t,bot:'p',op:'',side:x.side,san,r:x.r,why:x.why,help:0,net:x.id,tc:x.tc,who:x.who};try{table(d,{})}catch{return false}games[x.id]=d;gkeep();pcol?.doc(x.id).set(d).catch(()=>{})}
-  $('gms').close();openOld(x.id);return true}
+function extAdd(x){if(!games[x.id]){if(!x.pgn)return false;let san='';try{const c=new Chess();c.loadPgn(x.pgn);san=c.history().join(' ')}catch{}if(!san)return false;
+    const d={t:x.t,bot:'p',op:'',side:x.side,san,r:x.r,why:x.why,help:0,net:x.id,tc:x.tc,who:x.who};try{table(d,{})}catch{return false}games[x.id]=d;gkeep();pcol?.doc(x.id).set(d).catch(()=>{})}return true}
+function extOpen(x){if(!extAdd(x))return false;$('gms').close();openOld(x.id);return true}
 const mName=m=>new Date(m.slice(0,4),m.slice(5)-1,15).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
 const SITE='https://mikes-not-found.github.io/scacchi/';
 async function pack(){const G={};for(const i in games){const{ev,...g}=games[i];G[i]=g}const s=JSON.stringify({app:'aperture',v:1,prog,hist,games:G,pref}),b=new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());let x='';for(const c of b)x+=String.fromCharCode(c);return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -1665,7 +1669,7 @@ function openGames(){const all=Object.keys(games).sort((a,b)=>games[b].t-games[a
   $('gmf').hidden=Object.keys(n).length<2;$('gmf').innerHTML=[['','Tutte',A.length],...Object.keys(SRC).filter(s=>n[s]).map(s=>[s,SRC[s],n[s]])].map(([s,x,c])=>`<button data-r="${s}" aria-pressed="${s===gSrc}">${x} ${c}</button>`).join('');
   const k=A.filter(i=>!gSrc||srcOf(i,games[i])===gSrc).slice(0,100);$('old').innerHTML=k.length?'<p class="zp" style="margin:0 0 6px">Tocca una partita per rivederla mossa per mossa.</p>'+k.map(i=>oldRow(i)).join(''):'<p style="margin:0 0 4px">Qui rivedi le tue partite mossa per mossa. Per ora non ce n’è nessuna: prendine una già giocata.</p><button class="zi" data-w="cc">Da chess.com</button><button class="zi" data-w="li">Da Lichess</button><button class="zi" data-w="pgn">Da un file o testo PGN</button>';
   const l=all.filter(i=>srcOf(i,games[i])==='li').slice(0,100);$('lil').innerHTML=LILIVE?l.map(i=>oldRow(i,false)).join(''):siteLink('Lichess');if(!LILIVE)siteFill();
-  if(!$('gms').open)dlg('gms')}
+  eUI();if(!$('gms').open)dlg('gms')}
 $('play').onclick=e=>{const b=e.target.closest('button');if(e.target===$('play')||b?.hasAttribute('data-x'))return $('play').close();if(!b)return;
   if(b.id==='pgo'){$('play').close();return newGame()}
   cfg[{pb:'bot',po:'op',pc:'col'}[b.parentNode.id]]=b.dataset.v;try{localStorage.setItem(PKEY,JSON.stringify(cfg))}catch{}openPlay()};
@@ -1721,22 +1725,22 @@ async function pNext(id){const t=gtok;if(!PZ){clearTimeout(timer);if(!L.game){te
   shown.add(q[0]);const c=new Chess(q[1]+' 0 1'),g={game:true,pz:q,why,id:'problema',name:'Problemi',bot:BOTS[0],oid:'',op:{side:c.turn()==='w'?'b':'w',name:'Problemi',ids:[]},moves:[],fens:[c.fen()],sol:q[2].split(' '),h:0,redo:PS.seen.has(q[0]),res:null};if(sm>=0){g.m=sm;g.th=sth;g.tip=mTip(q,sm,sth)}
   sit(g,'pz');busy=true;draw();const u=gtok;timer=setTimeout(()=>{if(u!==gtok)return;pAdd(g.sol[0]);busy=false;draw()},700)}
 function pAdd(u){const v=new Chess(L.fens[L.moves.length]).move(Motore.uci(u));L.moves.push(v);L.fens.push(v.after);ply=view=L.moves.length;sel=null}
-function pRecord(o){if(L.done)return;L.done=true;let d=0;const q=L.pz,redo=L.redo;if(!redo&&!(o&&L.h)){const K=PS.n<20?40:PS.n<60?24:16,E=1/(1+10**((q[3]-PS.r)/400));d=Math.round(K*(o-E));d=o?Math.max(1,d):Math.min(-1,d)}
+function pRecord(o){if(L.es)return eRecord(o);if(L.done)return;L.done=true;let d=0;const q=L.pz,redo=L.redo;if(!redo&&!(o&&L.h)){const K=PS.n<20?40:PS.n<60?24:16,E=1/(1+10**((q[3]-PS.r)/400));d=Math.round(K*(o-E));d=o?Math.max(1,d):Math.min(-1,d)}
   const R=Math.max(200,Math.min(3000,PS.r+d));L.d=R-PS.r;log(h=>{(h.z=h.z||[]).push({i:q[0],o,r:R,t:Date.now(),...(o&&L.h===1?{h:1}:{}),...(redo?{x:1}:{}),...(L.m>=0?{m:L.m}:{})})});pState();panel()}
 function pDone(sol){pRecord(1);over=true;busy=false;L.no=false;L.out={o:!sol&&!L.miss&&L.h<2,sol};if(L.out.o)setTimeout(()=>snd('ok'),170);panel();draw()}
-function pPlay(v){const i=L.moves.length,u=v.from+v.to+(v.promotion||'');sel=null;L.h=L.h===1?1:0;
+function pPlay(v){if(L.es)return ePlay(v);const i=L.moves.length,u=v.from+v.to+(v.promotion||'');sel=null;L.h=L.h===1?1:0;
   if(u!==L.sol[i]&&!v.san.endsWith('#')){L.miss=true;L.no=fig(v.san);pRecord(0);snd('err');try{pref.vb&&navigator.vibrate?.([25,40,25])}catch{}draw();const e=sqEl(v.to);e.classList.add('bad');setTimeout(()=>e.classList.remove('bad'),700);return}
   L.no=false;pAdd(u);try{pref.vb&&navigator.vibrate?.(8)}catch{}if(L.moves.length>=L.sol.length||v.san.endsWith('#'))return pDone();
   busy=true;draw();const t=gtok;timer=setTimeout(()=>{if(t!==gtok)return;pAdd(L.sol[L.moves.length]);busy=false;draw()},480)}
 function pShow(){pRecord(0);L.no=false;L.miss=true;busy=true;const t=gtok,step=()=>{if(t!==gtok)return;pAdd(L.sol[L.moves.length]);if(L.moves.length>=L.sol.length)return pDone(true);draw();timer=setTimeout(step,850)};step()}
-function pAct(a){if(a==='pn')L.m>=0&&L.m!==PS.m&&PS.m%TAPPE===0?openMap():pNext();else if(a==='ps')pShow();else if(a==='pw')pWhy();
+function pAct(a){if(a==='pn'&&L.es)eNext();else if(a==='pn')L.m>=0&&L.m!==PS.m&&PS.m%TAPPE===0?openMap():pNext();else if(a==='ps')pShow();else if(a==='pw')pWhy();
   else if(a==='ph'){L.no=false;if(L.h<1){L.h=1;sel=L.sol[L.moves.length].slice(0,2)}else{L.h=2;L.miss=true;pRecord(0)}draw()}else return false;return true}
 function pWhy(){const g=L;L={game:true,id:'why',name:g.name,bot:g.bot,oid:'',op:g.op,back:g,bm:'pz',at:g.moves.length,played:null,moves:g.moves.slice(1),fens:g.fens.slice(1),val:{},res:null};mode='why';sel=null;busy=false;note=null;gtok++;panel();warm();wGo(0)}
 function pTheme(){const k=pKeys(L.pz);if(!k.length)return'';const[a,e]=THEMI[k[0]]||EXTRA[k[0]],m=k[1]&&/^mateIn/.test(k[1])?` (${THEMI[k[1]][0].toLowerCase()})`:'';return`${a}${m}: ${e[0].toLowerCase()+e.slice(1)}`}
 // Dice cosa ottenere e in quante mosse, mai quale pezzo muovere o catturare.
 const GOAL=['Dai scacco matto','Guadagna pezzi o pedoni','Ottieni una posizione vinta','Ottieni un vantaggio','Raggiungi la parità'];
 function pGoal(){const k=Math.ceil((L.sol.length-Math.max(1,L.moves.length))/2),m=k===1?'1 mossa':k+' mosse',g=L.pz[5];return L.moves.length>2?`Ancora ${m} per ${g===0?'dare scacco matto':'finire'}.`:`${GOAL[g]||'Trova la mossa migliore'} in ${m}.`}
-function pText(){const col=my()==='w'?'Bianco':'Nero',n=L.moves.length;
+function pText(){if(L.es)return eText();const col=my()==='w'?'Bianco':'Nero',n=L.moves.length;
   if(L.out){const d=L.d?` ${L.d>0?'+':'−'}${Math.abs(L.d)}`:'';return[L.out.o?`Risolto!${d}`:L.out.sol?`Soluzione${d}`:`Trovata, dopo un errore${d}`,L.m>=0?`Tema: ${THEMI[L.th][0].toLowerCase()}.`:pTheme()||['Scacco matto.','Hai guadagnato materiale.','Posizione vincente.','Hai ottenuto un vantaggio.','Hai raggiunto la parità.'][L.pz[5]]||'Vantaggio decisivo.']}
   if(L.no)return[`${L.no} non è la mossa`,L.m>=0?pGoal():`Riprova. ${pGoal()}${L.d?` Punteggio ${L.d>0?'+':'−'}${Math.abs(L.d)}.`:''}`];
   if(!n)return[`Giochi con il ${col}`,'Guarda la mossa dell’avversario.'];if(L.h===1&&sel)return['Aiuto','Muovi il pezzo evidenziato.'];
@@ -1808,14 +1812,14 @@ function mLoad(){const W=$('mpw'),f=W.clientWidth/360,y0=W.scrollTop/f-500,y1=(W
   const d=(mY*f-W.scrollTop)/W.clientHeight;$('mpt2').hidden=d>-.05&&d<1.05;$('mpt2').classList.toggle('giu',d>=1.05)}
 let mY=0;
 async function openMap(){try{await pLoad()}catch{tell('Problemi non disponibili','Controlla la connessione e riprova.',true);return draw()}
-  const n=PS.m,{c,k,p,giro}=capOf(n),M=mappa(n),live=L.pz&&!over;mHow=mHow||p===0&&mSeen<n;
+  const n=PS.m,{c,k,p,giro}=capOf(n),M=mappa(n),live=L.pz&&!L.es&&!over;mHow=mHow||p===0&&mSeen<n;
   $('mpt').innerHTML=`<b>${THEMI[k][0]}</b> ${THEMI[k][1]}`;$('mph').innerHTML=HOW[k].h.map(x=>`<li>${x}</li>`).join('');$('mph').hidden=!mHow;$('mpb').textContent=mHow?'Nascondi':'Come si affronta';$('mpb').setAttribute('aria-expanded',mHow);
   $('mpw').innerHTML=M.svg;$('mpw').style.background=M.bg;$('mps').innerHTML=`<div><b>${PS.r}</b><span>${PS.run>1?`${PS.run} di fila`:'Il tuo livello'}</span><em>Capitolo ${c%CAP.length+1} di ${CAP.length}</em></div><u role="img" aria-label="${p} tappe su ${TAPPE}"><i style="width:${p/TAPPE*100}%"></i></u>`;
   $('mpg').textContent=live?'Continua il problema':p===TAPPE-1?'Affronta la prova finale':`Risolvi la tappa ${p+1}`;
-  if(!$('pzm').open)dlg('pzm');mY=M.y;const W=$('mpw'),f=W.clientWidth/360,at=y=>y*f-W.clientHeight*.62,go=$('mpp');W.scrollTop=at(M.y1);
+  eUI();if(!$('pzm').open)dlg('pzm');mY=M.y;const W=$('mpw'),f=W.clientWidth/360,at=y=>y*f-W.clientHeight*.62,go=$('mpp');W.scrollTop=at(M.y1);
   if(M.y1!==M.y&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>{go.style.transition='transform .7s cubic-bezier(.45,0,.4,1)';go.lastChild.classList.add('salto');go.style.transform=`translate(${M.to[0]}px,${M.to[1]}px)`;W.scrollTo({top:at(M.y),behavior:'smooth'})},350);else{go.style.transform=`translate(${M.to[0]}px,${M.to[1]}px)`;W.scrollTop=at(M.y)}
   mLoad();mSeen=n;try{localStorage.setItem(MKEY,n)}catch{}}
-function mGo(){$('pzm').close();if(L.pz&&!over)return;pMode('path');pNext()}
+function mGo(){$('pzm').close();if(L.pz&&!L.es&&!over)return;pMode('path');pNext()}
 const pMode=k=>{pcfg.th=k;try{localStorage.setItem(ZKEY,JSON.stringify(pcfg))}catch{}};
 $('mpw').addEventListener('scroll',mLoad,{passive:true});
 $('pzm').onclick=e=>{const b=e.target.closest('button');if(b?.id==='mpt2'){const W=$('mpw'),y=mY*W.clientWidth/360-W.clientHeight*.62,far=Math.abs(y-W.scrollTop)>2500;return W.scrollTo({top:y,behavior:far||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}if(e.target===$('pzm')||b?.hasAttribute('data-x'))return $('pzm').close();if(b?.id==='mpg'||e.target.closest('[data-go]'))return mGo();if(b?.id==='mpl'){pView='ana';return openPz()}
@@ -1842,6 +1846,104 @@ $('pzo').onclick=()=>{pView='ana';openPz()};
 $('pzd').onclick=e=>{const b=e.target.closest('button'),d=b?.dataset;if(e.target===$('pzd')||b?.hasAttribute('data-x'))return $('pzd').close();if(!b)return;
   if(d.w){pView=d.w;openPz();$('pzl').scrollTop=0}else if(d.f){pF=d.f;pN=20;openPz()}else if(b.id==='pmo'){pN+=30;openPz()}
   else if(d.p){$('pzd').close();pNext(d.p)}else if(d.t){pcfg.th=d.t;try{localStorage.setItem(ZKEY,JSON.stringify(pcfg))}catch{}$('pzd').close();pcfg.th==='path'?openMap():pNext()}};
+
+// ---------- Dalle tue partite: errori da correggere e uscite dal repertorio ----------
+// games[id].es = [{p semimossa, b mossa migliore UCI, c valutazione prima (Bianco), a dopo la mossa giocata}]. I tentativi stanno nello storico: h.e = [{i 'partita|semimossa', o risolto, t quando}]
+const EGAP=[0,3,10],ELOT=20,gWin=(c,s)=>s==='w'?Motore.win(c):100-Motore.win(c),libero=()=>!NG;
+let ES=new Map(),SC=null,eView='err',eLast='',eN=30,eErr='',opR=null,opBusy=false;
+// Un errore vale un esercizio se ha cambiato la partita: almeno 12 punti di probabilità di vittoria persi, da una posizione ancora aperta.
+const eSlip=(E,F,m,s)=>{if(!E?.b||!F||E.b===m.from+m.to+(m.promotion||''))return 0;const b=gWin(E.c,s),l=b-gWin(F.c,s);return l>=12&&b>=22&&b-l<=82?l:0};
+const eFrom=(g,ev)=>g.moves.map((m,i)=>i>1&&m.color===g.op.side?{p:i,l:eSlip(ev[i],ev[i+1],m,m.color)}:{l:0}).filter(x=>x.l).sort((a,b)=>b.l-a.l).slice(0,4);
+const ePack=(x,ev)=>({p:x.p,b:ev[x.p].b,c:ev[x.p].c,a:ev[x.p+1].c});
+function eState(){ES=new Map();const a=[];for(const h of Object.values(hist))for(const e of Array.isArray(h.e)?h.e:[])if(typeof e?.i==='string'&&Number.isFinite(e.t))a.push(e);a.sort((x,y)=>x.t-y.t);
+  for(const e of a){const s=ES.get(e.i)||{box:0,n:0,t:0};s.n++;s.box=e.o?s.box+1:0;s.t=e.t;ES.set(e.i,s)}}
+const eAll=()=>{const a=[];for(const i in games)for(const e of Array.isArray(games[i].es)?games[i].es:[])if(e&&Number.isInteger(e.p)&&typeof e.b==='string'&&Number.isFinite(e.c)){const k=i+'|'+e.p,s=ES.get(k);a.push({k,i,e,g:games[i],s,st:!s?'nuovo':s.box>=EGAP.length?'fatto':s.box?'attesa':'rifare',due:!s||s.box<EGAP.length&&s.t+EGAP[s.box]*DAY<=Date.now()})}return a};
+const eDue=()=>eAll().filter(x=>x.due).sort((a,b)=>(b.s?.box>0)-(a.s?.box>0)||!!a.s-!!b.s||(a.s?a.s.t-b.s.t:b.g.t-a.g.t));
+// Partite già analizzate mossa per mossa: gli errori si ricavano senza motore.
+function eFree(){let n=0;for(const i in games){const d=games[i];if(d.es||!Array.isArray(d.ev))continue;try{const g=table(d,{});if(d.ev.length!==g.fens.length)continue;d.es=eFrom(g,d.ev).map(x=>ePack(x,d.ev));n++;pcol?.doc(i).set(d).catch(()=>{})}catch{}}if(n)gkeep()}
+const eQueue=()=>{const m=new Map();for(const i in games)if(!games[i].es&&games[i].who&&!games[i].ev)m.set(i,{id:i,t:+games[i].t});for(const l of Object.values(cc.by))for(const x of l)if(!games[x.id]?.es)m.set(x.id,x);return[...m.values()].filter(x=>!eSkip.has(x.id)).sort((a,b)=>b.t-a.t)},eSkip=new Set();
+async function eScan(){if(SC)return;const q=eQueue().slice(0,ELOT),S=SC={i:0,n:q.length,f:0,t:performance.now(),e:0};eErr='';eUI();
+  const ask=async(f,o)=>{while(!libero()&&!S.stop)await new Promise(r=>setTimeout(r,1000));if(S.stop)throw 0;return Motore.judge(eng,f,-1,o)};
+  try{await getBook();for(const x of q){S.i++;S.f=0;eProg();if(!extAdd(x)){eSkip.add(x.id);continue}
+      const d=games[x.id],g=table(d,{});if(g.moves.length<4){d.es=[];gkeep();continue}
+      const ev=[];for(const f of g.fens){ev.push(await ask(f,{ms:90,depth:12}));S.f=ev.length/g.fens.length*.85;eProg()}
+      const rv=Motore.review(g.fens,g.moves,ev,book),out=[];
+      // Seconda occhiata più profonda: restano solo gli errori confermati.
+      for(const c of eFrom(g,ev)){const E=await ask(g.fens[c.p],{ms:700,depth:18}),F=await ask(g.fens[c.p+1],{ms:450,depth:17}),t=[];t[c.p]=E;t[c.p+1]=F;if(eSlip(E,F,g.moves[c.p],g.op.side))out.push(ePack(c,t))}
+      if(!games[x.id])continue;d.es=out.sort((a,b)=>a.p-b.p);if(!d.acc){d.acc={};for(const k of['w','b'])if(rv.acc[k]!==null)d.acc[k]=rv.acc[k]}S.e+=out.length;gkeep();pcol?.doc(x.id).set(JSON.parse(JSON.stringify(d))).catch(()=>{});tabsUI();eUI()}
+  }catch(e){if(e)eErr=`Analisi interrotta: ${e.message}. Le partite già fatte restano.`}
+  SC=null;eFin();tabsUI();eUI()}
+function eProg(){const p=$('esp');if(!p||!SC)return;const f=(SC.i-1+SC.f)/SC.n,m=f>.04?Math.ceil((performance.now()-SC.t)/f*(1-f)/6e4):0;p.firstChild.textContent=`Partita ${SC.i} di ${SC.n}${m?`, ancora ${m===1?'un minuto':m+' minuti'} circa`:''}. Puoi usare l’app intanto, ma non chiuderla.`;p.lastChild.firstChild.style.width=f*100+'%'}
+const eGoal=(x,s)=>{const c=x.c*(s==='w'?1:-1);return c>9000?`Qui avevi matto in ${1e4-c}`:c>=250?'Qui potevi avere una posizione vinta':c>=80?'Qui potevi stare in vantaggio':c>=-80?'Qui potevi tenere la parità':'Qui potevi limitare i danni'};
+function eNext(k){eFree();const a=eDue(),x=k?eAll().find(x=>x.k===k):a.find(x=>x.k!==eLast)||a[0];if(!x)return openEs();
+  let q;try{q=table(x.g,{})}catch{return openEs()}const p=x.e.p,m=q.moves[p-1],w=q.moves[p];if(!m||!w)return openEs();
+  shutAll();eLast=x.k;const c=new Chess(q.fens[p-1]),u=c.move(m.san);
+  const g={game:true,pz:[x.k,q.fens[p-1],'',0,[],1],es:x,was:w.san,id:'errore',name:x.g.who?.n||q.name,bot:BOTS[0],oid:'',op:{side:x.g.side,name:'Errori',ids:[]},moves:[],fens:[q.fens[p-1]],sol:[u.from+u.to+(u.promotion||''),x.e.b],h:0,res:null};
+  sit(g,'pz');busy=true;draw();warm();const t=gtok;timer=setTimeout(()=>{if(t!==gtok)return;pAdd(g.sol[0]);busy=false;draw()},700)}
+function eRecord(o){if(L.done)return;L.done=true;const k=L.es.k;log(h=>{(h.e=h.e||[]).push({i:k,o,t:Date.now()})});eState();tabsUI()}
+const eNo=v=>{L.miss=true;L.no=fig(v.san);eRecord(0);snd('err');try{pref.vb&&navigator.vibrate?.([25,40,25])}catch{}draw();const e=sqEl(v.to);e.classList.add('bad');setTimeout(()=>e.classList.remove('bad'),700)};
+// Va bene la mossa del motore o una quasi equivalente.
+async function ePlay(v){const g=L,t=gtok,u=v.from+v.to+(v.promotion||''),s=my();sel=null;L.h=L.h===1?1:0;let ok=u===L.sol[1]||v.san.endsWith('#');
+  if(!ok&&v.san===L.was)return eNo(v);
+  if(!ok){L.wait=fig(v.san);L.no=false;busy=true;draw();try{const e=await Motore.judge(eng,v.after,1,{ms:700,depth:17});ok=gWin(L.es.e.c,s)-gWin(e.c,s)<=5}catch{if(L===g&&t===gtok){busy=false;L.wait='';L.no=false;note=null;L.stuck=true;draw()}return}
+    if(L!==g||t!==gtok)return;busy=false;L.wait='';L.near=ok}
+  if(!ok)return eNo(v);L.no=false;pAdd(u);try{pref.vb&&navigator.vibrate?.(8)}catch{}pDone()}
+function eText(){const n=L.moves.length,e=L.es,was=fig(L.was);
+  if(L.wait)return['Controllo…',L.wait];if(L.stuck){L.stuck=false;return['Il motore non risponde','Riprova la mossa.']}
+  if(L.out){const s=ES.get(e.k),b=s?.box|0,back=b>=EGAP.length?'Imparato: non torna più.':b?`Torna tra ${EGAP[b]} giorni.`:'Torna finché non la trovi al primo colpo.';
+    return[L.out.o?'Giusto!':L.out.sol?'Soluzione':'Trovata, dopo un errore',`${L.near?`Va bene, il motore preferiva ${fig(new Chess(L.fens[1]).move(Motore.uci(e.e.b)).san)}. `:''}In partita avevi giocato ${was}. ${back}`]}
+  if(L.no)return[`${L.no} non basta`,L.no===was?'È la mossa che hai giocato in partita. Cerca altro.':'Riprova: una mossa sola.'];
+  if(!n)return[`Giochi con il ${my()==='w'?'Bianco':'Nero'}`,`Contro ${L.name}, mossa ${Math.floor(e.e.p/2)+1}.`];if(L.h===1&&sel)return['Aiuto','Muovi il pezzo evidenziato.'];
+  return['Trova di meglio',`${eGoal(e.e,my())}, ma hai giocato ${was}. Una mossa.`]}
+
+// Uscite dal repertorio. Per ogni posizione, le mosse che l'app ti insegna: prima il repertorio di base, poi il resto.
+const KNOW={w:{},b:{}};for(const z of[0,1])for(const l of Object.values(LINES))if(!!l.op.extra===!!z)for(const m of l.moves)if(m.color===l.op.side){const k=m.k.slice(l.op.id.length),a=KNOW[l.op.side][k]=KNOW[l.op.side][k]||[];if(!a.some(x=>x[0]===m.san))a.push([m.san,l.id])}
+const opFam=n=>n.split(':')[0];
+function opOne(id,d,san){const c=new Chess(),K=KNOW[d.side],r={id,side:d.side,r:d.r,t:d.t,n:0,name:'',dev:null,gap:null},M=san.split(' ').slice(0,30);let prev='',had=false;
+  for(let i=0;i<M.length;i++){const f=pos(c.fen()),mine=(i%2===0)===(d.side==='w'),x=mine&&!r.dev&&!r.gap?K[f]:null;
+    if(mine&&!r.dev&&!r.gap){if(!x){if(had)r.gap={k:f,p:i,opp:prev}}else had=true}
+    const v=c.move(M[i]);if(x){if(x.some(y=>y[0]===v.san))r.n++;else r.dev={k:f,p:i,opp:prev,was:v.san,exp:x}}
+    prev=v.san;const e=book?.pos[Motore.hash(pos(v.after))];if(e&&e[0]>=0)r.name=book.names[e[0]]}
+  return r}
+const opDone=new Map();
+async function opScan(){if(opBusy)return;opBusy=true;try{await getBook();const m=new Map();for(const l of Object.values(cc.by))for(const x of l)m.set(x.id,x);for(const i in games)if(games[i].who)m.set(i,{id:i,side:games[i].side,r:games[i].r,t:+games[i].t,san:games[i].san});
+    const a=[...m.values()].sort((x,y)=>y.t-x.t).slice(0,300),out=[];let n=0;for(const x of a){let r=opDone.get(x.id);if(!r){try{let s=x.san;if(!s){const c=new Chess();c.loadPgn(x.pgn);s=c.history().join(' ')}r=opOne(x.id,x,s)}catch{continue}opDone.set(x.id,r);if(++n%8===0)await new Promise(r=>setTimeout(r))}out.push(r)}
+    opR=out}finally{opBusy=false}if(eView==='ape')eUI()}
+const pts=a=>a.reduce((s,x)=>s+(x.r==='v'?1:x.r==='n'?.5:0),0),ptx=a=>{const n=pts(a);return n===1?'1 punto':String(n).replace('.',',')+' punti'},nth=p=>`${Math.floor(p/2)+1}${p%2?'…':'.'}`;
+function opGroup(k){const m=new Map();for(const r of opR){const d=r[k];if(!d)continue;const g=m.get(d.k+r.side)||{d,side:r.side,a:[],was:{}};g.a.push(r);if(d.was)g.was[d.was]=(g.was[d.was]||0)+1;m.set(d.k+r.side,g)}return[...m.values()].sort((a,b)=>b.a.length-a.a.length)}
+function apeHtml(){if(!opR)return'<p class="zp" role="status">Guardo le aperture delle tue partite…</p>';if(!opR.length)return eSrc();
+  const fam={};for(const r of opR){const n=r.name?opFam(r.name):'Altro',k=n+r.side;(fam[k]=fam[k]||{n,s:r.side,a:[]}).a.push(r)}
+  const D=opGroup('dev').slice(0,8),G=opGroup('gap').filter(g=>g.a.length>1).slice(0,5),F=Object.values(fam).sort((a,b)=>b.a.length-a.a.length).slice(0,8),vol=n=>n===1?'una volta':n+' volte',by=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([s,n])=>`${fig(s)}${n>1?` (${n})`:''}`).join(', ');
+  return`<section><h3>Dove esci dal repertorio</h3>${D.length?D.map((g,i)=>`<button class="zw" data-o="${esc(g.d.exp[0][1])}"><span><b>${LINES[g.d.exp[0][1]].op.name}, mossa ${Math.floor(g.d.p/2)+1}</b><small>${g.d.opp?`Dopo ${nth(g.d.p-1)} ${fig(g.d.opp)} hai`:'Con il Bianco hai'} giocato ${by(g.was)}. L’app ti insegna ${g.d.exp.slice(0,3).map(x=>fig(x[0])).join(' o ')}. ${g.a.length===1?'Una partita':g.a.length+' partite'}, ${ptx(g.a)}.</small></span><em>Ripassa</em></button>`).join('')+'<p class="zp">Uscire non è per forza un errore: vuol dire solo che da lì giochi senza una variante studiata.</p>':'<p class="zp">Nelle ultime partite non sei mai uscito tu per primo.</p>'}</section>
+  ${G.length?`<section><h3>Risposte che non hai studiato</h3>${G.map(g=>`<div class="zn"><b>${nth(g.d.p-1)} ${fig(g.d.opp)}</b><span>${opName2(g.a)}, ti è capitata ${vol(g.a.length)}: ${ptx(g.a)} su ${g.a.length}.</span></div>`).join('')}<p class="zp">Mosse dell’avversario dopo cui le varianti dell’app finiscono.</p></section>`:''}
+  <section><h3>Come vanno le tue aperture</h3>${F.map(f=>zbar(`${esc(f.n)}, ${f.s==='w'?'Bianco':'Nero'}`,pts(f.a),f.a.length).replace(/<em>([\d.]+) su/,(_,n)=>`<em>${n.replace('.',',')} su`)).join('')}<p class="zp">Punti sulle ultime ${opR.length} partite contro persone: vittoria 1, patta mezzo.</p></section>`}
+const opName2=a=>{const n=a.find(x=>x.name)?.name;return n?esc(opFam(n)):'Apertura'};
+function eSrc(){return`<section><p class="zp" style="margin-top:0">Mi servono le tue partite. Prendile da qui, poi torna in questa pagina.</p>${CCLIVE?'<button class="zi" data-w="cc">Da chess.com</button><button class="zi" data-w="li">Da Lichess</button>':siteLink('chess.com')}<button class="zi" data-w="pgn">Da un file o testo PGN</button></section>`}
+const ePh=x=>x.e.p<20?0:x.e.p>=(FIN.get(x.i)??999)?2:1;
+function errHtml(){const A=eAll(),D=A.filter(x=>x.due),q=eQueue().length,ok=A.filter(x=>x.st==='fatto').length,wt=A.filter(x=>!x.due&&x.st!=='fatto').length,sc=Object.values(games).filter(g=>g.es).length;
+  if(!A.length&&!q&&!SC&&!sc)return cc.busy?'<p class="zp" role="status">Scarico le partite…</p>':eSrc();
+  let h='';if(D.length)h+=`<button class="big" data-go>${D.length===1?'Correggi l’errore':`Correggi ${D.length} errori`}</button>`;
+  h+=SC?`<section><div id="esp"><p class="zp" role="status" style="margin:0 0 10px"></p><div class="wt"><i></i></div></div><button class="zi" data-stop>Ferma</button></section>`
+    :q?`<section><p class="zp" style="margin:0">${q===1?'Una partita':q+' partite'} da analizzare. Il motore gira su questo dispositivo: di solito meno di 15 secondi a partita.</p><button class="${D.length?'zi':'big'}" data-scan${D.length?'':' style="margin-top:12px"'}>Analizza ${q===1?'la partita':q<=ELOT?`le ${q} partite`:`le ultime ${ELOT}`}</button></section>`:'';
+  if(eErr)h+=`<p class="zp" role="alert">${esc(eErr)}</p>`;
+  if(sc&&!A.length&&!SC)h+='<p class="zp">Nelle partite analizzate non ci sono errori decisivi.</p>';
+  if(A.length){const ph=[0,0,0];for(const x of A)ph[ePh(x)]++;
+    h+=`<section><table class="zt">${[['Da correggere',D.length],['Tornano nei prossimi giorni',wt],['Imparati',ok],['Partite analizzate',sc]].map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td><td></td></tr>`).join('')}</table><p class="zp">Un errore è imparato quando lo risolvi al primo colpo tre volte: subito, dopo 3 giorni e dopo altri 10.</p></section>
+    <section><h3>Quando sbagli</h3>${['Prime 10 mosse','Mediogioco','Finale'].map((n,i)=>zbar(n,ph[i],A.length)).join('')}</section>
+    <section><h3>I tuoi errori</h3>${A.sort((a,b)=>b.g.t-a.g.t||a.e.p-b.e.p).slice(0,eN).map(x=>`<button class="zr" data-k="${esc(x.k)}"><i class="${x.st==='fatto'||x.st==='attesa'?'k':x.st==='rifare'?'b':'d'}"></i><span>Contro ${esc(x.g.who?.n||BOTS.find(b=>b.id===x.g.bot)?.name||'bot')}, mossa ${Math.floor(x.e.p/2)+1}<small>${tag(srcOf(x.i,x.g))}${{nuovo:'Da correggere',rifare:'Sbagliato, da rifare',attesa:'Risolto, torna più avanti',fatto:'Imparato'}[x.st]}</small></span><em>${new Date(+x.g.t).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</em></button>`).join('')}${A.length>eN?'<button id="eso" class="zi">Mostra altri</button>':''}</section>`}
+  return h}
+function eUI(){const n=eDue().length;for(const b of document.querySelectorAll('.esb')){b.hidden=b.id==='mpe'&&!n;b.querySelector('small').textContent=n?`${n===1?'Un errore':n+' errori'} da correggere`:'Errori da correggere e aperture'}
+  if(!$('esd').open)return;for(const b of $('esv').children)b.setAttribute('aria-pressed',b.dataset.w===eView);const y=$('esl').scrollTop;$('esl').innerHTML=eView==='err'?errHtml():apeHtml();$('esl').scrollTop=y;eProg();if(!CCLIVE)siteFill()}
+// Finali: dal punto in cui restano pochi pezzi oltre ai pedoni.
+const FIN=new Map();function eFin(){for(const i in games){const d=games[i];if(!d.es?.length||FIN.has(i))continue;try{const f=table(d,{}).fens,k=f.findIndex(x=>(x.split(' ')[0].match(/[qrbn]/gi)||[]).reduce((s,c)=>s+Motore.VAL[c.toLowerCase()],0)<=26);FIN.set(i,k<0?999:k)}catch{FIN.set(i,999)}}}
+async function openEs(v){if(v)eView=v;eFree();eFin();if(!$('esd').open)dlg('esd');eUI();
+  if(CCLIVE&&cc.u&&!cc.busy){try{if(!cc.ms.length)await ccLoad();for(const m of cc.ms.slice(0,2))if(!cc.by[m]){const a=cc.m;await ccRun(()=>ccMonth(m));cc.m=a}}catch{}if(cc.msg)eErr=cc.msg;eUI()}
+  opScan()}
+$('esd').onclick=e=>{const b=e.target.closest('button'),d=b?.dataset;if(e.target===$('esd')||b?.hasAttribute('data-x'))return $('esd').close();if(!b)return;
+  if(d.w&&b.parentNode.id==='esv'){$('esl').scrollTop=0;return openEs(d.w)}if(d.w){gView=d.w;return openGames()}if('go'in d)return eNext();if('scan'in d)return eScan();if('stop'in d){if(SC)SC.stop=true;b.disabled=true;b.textContent='Mi fermo…';return}
+  if(d.k)return eNext(d.k);if(b.id==='eso'){eN+=40;return eUI()}if(d.o){$('esd').close();start(d.o,'learn')}};
+for(const b of document.querySelectorAll('.esb'))b.addEventListener('click',e=>{e.stopPropagation();openEs(eDue().length||eView==='err'?'err':eView)});
+eState();eFin();
 
 const hot=window.claude?.hot;
 hot?.snapshot(()=>L.game?{g:mode}:({id:L.id,mode,memo,ply,errs,over}));
@@ -1982,7 +2084,7 @@ function bkIn(d){if(d?.app!=='aperture')throw 0;let n=0,m=0;
     for(const i in d.prog||{}){const v=d.prog[i];if(LINES[i]&&Number.isFinite(v?.t)&&Number.isFinite(v.due)&&(!prog[i]||v.t>prog[i].t)){prog[i]={box:Math.max(0,Math.min(6,v.box|0)),due:v.due,t:v.t};n++}}
     for(const i in d.hist||{}){const h=d.hist[i];if(/^\d{4}-\d\d-\d\d$/.test(h?.d)&&Array.isArray(h.l)&&Array.isArray(h.x)&&(!hist[i]||h.t>hist[i].t))hist[i]=h}
     for(const i in d.games||{}){const g=d.games[i];if(games[i]||typeof g?.san!=='string'||!'wb'.includes(g.side))continue;try{table(g,{});games[i]=g;m++}catch{}}
-    keep();hkeep();gkeep();if(d.pref&&!pref.t)setPref({...Object.fromEntries(Object.entries(upg(d.pref)).filter(([k,v])=>k in pref&&typeof v===typeof pref[k]))});pState();panel();return`Importate ${n} varianti e ${m} partite.`}
+    keep();hkeep();gkeep();if(d.pref&&!pref.t)setPref({...Object.fromEntries(Object.entries(upg(d.pref)).filter(([k,v])=>k in pref&&typeof v===typeof pref[k]))});pState();eState();panel();return`Importate ${n} varianti e ${m} partite.`}
 $('bkf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const say=t=>$('bkm').textContent=t;try{say(bkIn(JSON.parse(await f.text())))}catch{say('Questo file non è una copia dell’app.')}};
 
 // Arrivo dalla versione dentro Claude: i progressi sono nel frammento dell'indirizzo. Si importano solo se lo confermi.
@@ -1999,14 +2101,14 @@ let Y={k:'',id:'',t:0},yErr='',yBusy=false,ySeen='',yAt=0,yCam=null,yQr=false;tr
 const ySave=()=>{try{localStorage.setItem(YKEY,JSON.stringify(Y))}catch{}};
 const ySort=v=>Array.isArray(v)?v.map(ySort):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,ySort(v[k])])):v;
 const yNorm=d=>JSON.stringify(ySort({prog:d.prog||{},hist:d.hist||{},games:Object.fromEntries(Object.entries(d.games||{}).sort((a,b)=>b[1].t-a[1].t).slice(0,400).map(([i,{ev,...g}])=>[i,g])),pref:d.pref?.t?d.pref:{}}));
-const ySig=()=>[Object.values(prog).reduce((s,p)=>s+p.t,0),Object.values(hist).reduce((s,h)=>s+(+h.t||0),0),Object.values(games).reduce((s,g)=>s+1+(g.acc?1:0)+Object.keys(g.fix||{}).length,0),pref.t].join();
+const ySig=()=>[Object.values(prog).reduce((s,p)=>s+p.t,0),Object.values(hist).reduce((s,h)=>s+(+h.t||0),0),Object.values(games).reduce((s,g)=>s+1+(g.acc?1:0)+(g.es?1:0)+Object.keys(g.fix||{}).length,0),pref.t].join();
 async function yCall(path,o={}){let r;try{r=await fetch(GH+path,{...o,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+Y.k,...(o.body?{'Content-Type':'application/json'}:{})}})}catch{throw Error('Non c’è rete. I progressi sono salvi qui e si uniscono appena torna.')}
   if(r.status===401)throw Error('La chiave non è valida o è scaduta. Creane una nuova.');if(r.status===404&&!o.method)return null;
   if(r.status===403||r.status===404)throw Error(r.headers.get('x-ratelimit-remaining')==='0'?'Troppe richieste a GitHub. Riprovo più tardi.':'Alla chiave manca il permesso Gists in scrittura. Creane una nuova dal pulsante.');if(!r.ok)throw Error(`GitHub ha risposto con un errore (${r.status}). Riprovo più tardi.`);return r.json()}
 async function yRead(){if(!Y.id){for(let p=1;p<6&&!Y.id;p++){const a=await yCall('/gists?per_page=100&page='+p)||[];Y.id=a.find(g=>g.files?.[YF])?.id||'';if(a.length<100)break}}
   if(!Y.id)return null;const g=await yCall('/gists/'+Y.id),f=g?.files?.[YF];if(!f){Y.id='';return null}
   try{const s=f.truncated?await(await fetch(f.raw_url,{cache:'no-store'})).text():f.content,d=JSON.parse(s);return d?.app==='aperture'?d:{}}catch{throw Error('Non riesco a leggere il file dei progressi. Riprovo più tardi.')}}
-function yMerge(d){for(const i in d.games||{}){const a=games[i],b=d.games[i];if(!a||!b)continue;if(b.acc)a.acc=b.acc;if(b.fix||a.fix)a.fix={...a.fix,...b.fix}}
+function yMerge(d){for(const i in d.games||{}){const a=games[i],b=d.games[i];if(!a||!b)continue;if(b.acc)a.acc=b.acc;if(b.es)a.es=b.es;if(b.fix||a.fix)a.fix={...a.fix,...b.fix}}
   const p=upg(d.pref);if(p&&+p.t>pref.t){for(const k in pref)if(typeof p[k]===typeof pref[k])pref[k]=p[k];try{localStorage.setItem(SKEY,JSON.stringify(pref))}catch{}paint();men.forEach(m=>m.e.firstChild.setAttribute('href',pc(m.p)))}
   if(!cc.u&&/^[\w-]{2,30}$/.test(d.cc||'')){cc.u=d.cc;try{localStorage.setItem(CUKEY,cc.u)}catch{}}
   const m=PS.m;bkIn({...d,app:'aperture',pref:null});draw();if($('pzm').open&&PS.m!==m)openMap();if($('stats').open)stats();if($('gms').open)openGames()}
