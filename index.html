@@ -1496,7 +1496,7 @@ $('home').onclick=e=>{const b=e.target.closest('button');if(e.target===$('home')
 const homeExtra=k=>{if(k==='net'||k==='fr'){openNet();if(k==='fr')setTimeout(()=>$('nfr')?.scrollIntoView({block:'center'}),60)}};
 $('gms').onclick=e=>{const b=e.target.closest('button');if(e.target===$('gms')||b?.hasAttribute('data-x'))return $('gms').close();if(!b)return;const d=b.dataset;if(d.g){$('gms').close();return openOld(d.g)}
   if('r'in d){gSrc=d.r;return openGames()}
-  if(d.w){gView=d.w;$('gl').scrollTop=0;return openGames()}if(b.id==='cce'){cc.ed=true;cc.msg='';ccUI();return $('cci').focus()}if(b.id==='ccn'){cc.n+=50;return ccUI()}
+  if(d.w){gView=d.w;$('gl').scrollTop=0;return openGames()}if(b.id==='cce'){cc.ed=true;cc.msg='';ccUI();return $('cci').focus()}if(b.id==='ccn'){cc.n+=50;return ccUI()}if('ccr'in d)return ccFresh(true);
   const x=d.e?ext[d.e]:d.s?pgnItem($('pgr').pgn,d.s):null;if(x&&!extOpen(x)){const p=document.createElement('p');p.className='zp';p.textContent='Questa partita non si riesce a leggere.';b.after(p)}};
 const gOpening=()=>{let n='';if(book)for(const f of L.fens){const e=book.pos[Motore.hash(pos(f))];if(e&&e[0]>=0)n=book.names[e[0]]}return n||(my()==='w'?'Giochi con il Bianco':'Giochi con il Nero')};
 function ending(){const c=new Chess();for(const m of L.moves)c.move(m.san);
@@ -1619,7 +1619,7 @@ function openPlay(){const P=(i,a,k)=>$(i).innerHTML=a.map(([v,t])=>`<button data
   if(!$('play').open){dlg('play');warm()}}
 // ---------- Partite giocate altrove: chess.com e PGN ----------
 // chess.com pubblica le partite di tutti in un'API di sola lettura: basta il nome utente. Vuole una richiesta alla volta.
-const CCLIVE=true,CCAPI='https://api.chess.com/pub',CUKEY='aperture-chesscom';let gView='mine',ext=[],cc={u:'',ms:[],m:'',by:{},n:30,msg:'',busy:false,ed:false};try{cc.u=localStorage.getItem(CUKEY)||''}catch{}
+const CCLIVE=true,CCAPI='https://api.chess.com/pub',CUKEY='aperture-chesscom';let gView='mine',ext=[],cc={u:'',ms:[],m:'',by:{},n:30,msg:'',busy:false,ed:false,at:0,note:''};try{cc.u=localStorage.getItem(CUKEY)||''}catch{}
 const CCWHY={checkmated:'scacco matto',resigned:'abbandono',timeout:'tempo scaduto',abandoned:'abbandono della partita',agreed:'accordo',repetition:'ripetizione',stalemate:'stallo',insufficient:'materiale insufficiente','50move':'regola delle 50 mosse',timevsinsufficient:'materiale insufficiente a tempo scaduto'};
 const TERM=[[/checkmate/i,'scacco matto'],[/resign/i,'abbandono'],[/abandon/i,'abbandono della partita'],[/insufficient/i,'materiale insufficiente'],[/on time|timeout|time forfeit/i,'tempo scaduto'],[/agree/i,'accordo'],[/repetition/i,'ripetizione'],[/stalemate/i,'stallo'],[/50/,'regola delle 50 mosse']];
 const hdr=(p,k)=>p.match(new RegExp('\\['+k+'\\s+"([^"]*)"\\]'))?.[1]||'';
@@ -1643,22 +1643,33 @@ const siteLink=n=>`<p style="margin-top:0">Qui dentro Claude blocca il collegame
 function siteFill(){pack().then(h=>{if(h.length<150000)for(const a of document.querySelectorAll('.slk,#hm a'))a.href=SITE+'#dati='+h}).catch(()=>{})}
 function ccUI(){const b=$('gm-cc');if(!CCLIVE){b.innerHTML=siteLink('chess.com')+'<p class="zp">Per una partita sola puoi anche incollarla nella scheda PGN.</p>';siteFill();return}
   const L0=cc.by[cc.m]||[],c=k=>L0.filter(x=>x.r===k).length;ext=L0;
-  b.innerHTML=(!cc.u||cc.ed?`<p style="margin:0">Scrivi il tuo nome utente di chess.com. Le partite sono pubbliche, la password non serve.</p><form id="ccf"><input id="cci" value="${esc(cc.u)}" aria-label="Nome utente di chess.com" placeholder="Nome utente" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30"><button>Cerca</button></form>`:`<div id="ccu"><span>${esc(cc.u)}</span><button id="cce">Cambia utente</button></div>${cc.ms.length?`<select id="ccm" aria-label="Mese">${cc.ms.map(m=>`<option value="${m}"${m===cc.m?' selected':''}>${mName(m)}</option>`).join('')}</select>`:''}`)
-   +`<p class="zp" role="status">${cc.msg?esc(cc.msg):cc.busy?'Scarico le partite…':L0.length?`${L0.length} partite: ${c('v')} vinte, ${c('p')} perse, ${c('n')} patte. Tocca una partita per analizzarla.`:cc.m&&!cc.ed?'Nessuna partita di scacchi standard in questo mese.':''}</p>`
-   +(cc.busy||cc.ed?'':L0.slice(0,cc.n).map(extRow).join('')+(L0.length>cc.n?'<button id="ccn">Mostra altre</button>':''))+'<p class="zp">Le partite nuove possono comparire dopo alcune ore. App non affiliata a chess.com.</p>'}
-async function ccGet(p){let r;try{r=await fetch(CCAPI+p)}catch{throw Error('chess.com non risponde. Controlla la connessione, oppure usa la scheda PGN.')}
+  b.innerHTML=(!cc.u||cc.ed?`<p style="margin:0">Scrivi il tuo nome utente di chess.com. Le partite sono pubbliche, la password non serve.</p><form id="ccf"><input id="cci" value="${esc(cc.u)}" aria-label="Nome utente di chess.com" placeholder="Nome utente" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30"><button>Cerca</button></form>`:`<div id="ccu"><span>${esc(cc.u)}</span><button id="cce">Cambia utente</button></div>${cc.ms.length?`<select id="ccm" aria-label="Mese">${cc.ms.map(m=>`<option value="${m}"${m===cc.m?' selected':''}>${mName(m)}</option>`).join('')}</select>`:''}${cc.ms.length?ccBtn():''}`)
+   +`<p class="zp" role="status">${cc.msg?esc(cc.msg):cc.busy&&!L0.length?'Scarico le partite…':L0.length?`${L0.length} partite: ${c('v')} vinte, ${c('p')} perse, ${c('n')} patte. Tocca una partita per analizzarla.`:cc.m&&!cc.ed?'Nessuna partita di scacchi standard in questo mese.':''}</p>`
+   +(cc.ed||cc.busy&&!L0.length?'':L0.slice(0,cc.n).map(extRow).join('')+(L0.length>cc.n?'<button id="ccn">Mostra altre</button>':''))+'<p class="zp">App non affiliata a chess.com.</p>'}
+async function ccGet(p){let r;try{r=await fetch(CCAPI+p,{cache:'no-cache'})}catch{throw Error('chess.com non risponde. Controlla la connessione, oppure usa la scheda PGN.')}
   if(r.status===404||r.status===410)throw Error('Non trovo questo nome utente su chess.com.');if(r.status===429)throw Error('Troppe richieste a chess.com. Riprova tra un minuto.');if(!r.ok)throw Error(`chess.com ha risposto con un errore (${r.status}). Riprova più tardi.`);return r.json()}
 async function ccRun(f){if(cc.busy)return;cc.busy=true;cc.msg='';ccUI();try{await f()}catch(e){cc.msg=e.message;if(!cc.ms.length)cc.ed=true}cc.busy=false;ccUI()}
-const ccMonth=async m=>{cc.m=m;cc.n=30;if(cc.by[m])return;const d=await ccGet(`/player/${encodeURIComponent(cc.u.toLowerCase())}/games/${m}`);cc.by[m]=(d.games||[]).map(ccItem).filter(Boolean).sort((a,b)=>b.t-a.t)};
-const ccLoad=()=>ccRun(async()=>{const d=await ccGet(`/player/${encodeURIComponent(cc.u.toLowerCase())}/games/archives`);cc.ms=(d.archives||[]).map(a=>/(\d{4}\/\d\d)$/.exec(a)?.[1]).filter(Boolean).reverse();if(!cc.ms.length)throw Error('Questo utente non ha ancora partite.');await ccMonth(cc.ms[0])});
+const ccPath=p=>`/player/${encodeURIComponent(cc.u.toLowerCase())}/games/${p}`,ccPull=async m=>((await ccGet(ccPath(m))).games||[]).map(ccItem).filter(Boolean).sort((a,b)=>b.t-a.t);
+const ccMonth=async m=>{cc.m=m;cc.n=30;if(!cc.by[m]){const u=cc.u,l=await ccPull(m);if(u===cc.u)cc.by[m]=l}};
+// Elenco dei mesi. Il mese in corso può mancare dall'elenco di chess.com anche se ha già partite: si prova comunque.
+async function ccMonths(){const d=await ccGet(ccPath('archives')),ms=(d.archives||[]).map(a=>/(\d{4}\/\d\d)$/.exec(a)?.[1]).filter(Boolean).reverse(),n=new Date(),now=`${n.getFullYear()}/${String(n.getMonth()+1).padStart(2,'0')}`;
+  if(ms[0]!==now){const l=await ccPull(now).catch(()=>[]);if(l.length){cc.by[now]=l;ms.unshift(now)}}return ms}
+const ccLoad=()=>ccRun(async()=>{cc.ms=await ccMonths();if(!cc.ms.length)throw Error('Questo utente non ha ancora partite.');await ccMonth(cc.ms[0]);cc.at=Date.now();cc.note=''});
+// Ricontrolla il mese più recente (e quello prima, se ne è iniziato uno nuovo). Le partite già scaricate restano anche se chess.com non risponde.
+const ccFresh=jump=>ccRun(async()=>{cc.note='';const u=cc.u,had=new Set(Object.values(cc.by).flat().map(x=>x.id)),top=cc.ms[0],ms=await ccMonths(),pull=ms.slice(0,ms[0]===top?1:2),got={};for(const m of pull)got[m]=await ccPull(m);if(u!==cc.u)return;
+  const follow=jump||cc.m===top;cc.ms=ms;for(const m in got){const k=new Map((cc.by[m]||[]).map(x=>[x.id,x]));for(const x of got[m])k.set(x.id,x);cc.by[m]=[...k.values()].sort((a,b)=>b.t-a.t)}
+  if(follow&&ms[0]){if(cc.m!==ms[0])cc.n=30;cc.m=ms[0]}const add=Object.values(got).flat().filter(x=>!had.has(x.id)).length;cc.at=Date.now();cc.note=add?add===1?'Una partita nuova.':add+' partite nuove.':'Nessuna partita nuova. chess.com può metterci fino a 12 ore: se hai fretta, copia il PGN da chess.com e incollalo in Partite, scheda PGN.'});
+const ccOld=()=>CCLIVE&&cc.u&&!cc.ed&&!cc.busy&&cc.ms.length&&Date.now()-cc.at>3e5;
+const ccWhen=t=>{const d=new Date(+t),h=d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}),g=x=>new Date(x).toDateString();return`${g(t)===g(Date.now())?'oggi':g(t)===g(Date.now()-DAY)?'ieri':'il '+d.toLocaleDateString('it-IT',{day:'numeric',month:'long'})} alle ${h}`};
+const ccBtn=()=>{const l=Object.values(cc.by).flat().reduce((a,x)=>!a||x.t>a.t?x:a,null);return`<button class="zi" data-ccr${cc.busy?' disabled':''}>${cc.busy?'Controllo…':'Aggiorna partite'}</button><p class="zp" role="status">${cc.note&&!cc.busy?cc.note+' ':''}${l?`Ultima disponibile su chess.com: ${ccWhen(l.t)}.`:''}</p>`};
 function pgnRead(s){const P=s.replace(/\r/g,'').split(/\n(?=\[Event\s)/).map(x=>x.trim()).filter(okPgn),o=$('pgr');ext=[];if(!s.trim())return o.innerHTML='';if(!P.length)return o.innerHTML='<p class="zp">Non trovo una partita standard in questo testo.</p>';
   const N=P.map(p=>[hdr(p,'White'),hdr(p,'Black')]),mine=[cc.u,pref.name].filter(Boolean).map(x=>x.toLowerCase()),cnt={};for(const a of N)for(const n of a)if(n)cnt[n.toLowerCase()]=(cnt[n.toLowerCase()]||0)+1;
   const me=mine.find(n=>cnt[n])||(P.length>1?Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]:'');
   if(!me){o.innerHTML=`<div class="pgs"><p class="zp">Con quale colore giocavi?</p><button data-s="w">Bianco${N[0][0]?', '+esc(N[0][0]):''}</button><button data-s="b">Nero${N[0][1]?', '+esc(N[0][1]):''}</button></div>`;o.pgn=P[0];return}
   ext=P.map((p,i)=>N[i][0].toLowerCase()===me?pgnItem(p,'w'):N[i][1].toLowerCase()===me?pgnItem(p,'b'):null).filter(Boolean).sort((a,b)=>b.t-a.t).slice(0,300);o.innerHTML=`<p class="zp">${ext.length===1?'Una partita. Toccala':ext.length+' partite. Toccane una'} per analizzarla.</p>`+ext.map(extRow).join('')}
 $('pgt').oninput=()=>pgnRead($('pgt').value);$('pgb').onclick=()=>$('pgf').click();$('pgf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)pgnRead(await f.text())};
-function gTabs(){for(const b of $('gmv').children)b.setAttribute('aria-pressed',b.dataset.w===gView);for(const k of['mine','cc','li','pgn'])$('gm-'+k).hidden=k!==gView;if(gView==='cc'){ccUI();if(CCLIVE&&cc.u&&!cc.ms.length&&!cc.busy&&!cc.msg)ccLoad()}if(gView==='pgn')pgnRead($('pgt').value)}
-$('gm-cc').onsubmit=e=>{e.preventDefault();const u=$('cci').value.trim().replace(/^@/,'').replace(/^.*\/member\//,'');if(!/^[\w-]{2,30}$/.test(u)){cc.msg='Scrivi solo il nome utente, per esempio quello che vedi nel tuo profilo.';return ccUI()}cc={...cc,u,ms:[],m:'',by:{},msg:'',ed:false};try{localStorage.setItem(CUKEY,u)}catch{}ccLoad()};
+function gTabs(){for(const b of $('gmv').children)b.setAttribute('aria-pressed',b.dataset.w===gView);for(const k of['mine','cc','li','pgn'])$('gm-'+k).hidden=k!==gView;if(gView==='cc'){ccUI();if(CCLIVE&&cc.u&&!cc.ms.length&&!cc.busy&&!cc.msg)ccLoad();else if(ccOld())ccFresh()}if(gView==='pgn')pgnRead($('pgt').value)}
+$('gm-cc').onsubmit=e=>{e.preventDefault();const u=$('cci').value.trim().replace(/^@/,'').replace(/^.*\/member\//,'');if(!/^[\w-]{2,30}$/.test(u)){cc.msg='Scrivi solo il nome utente, per esempio quello che vedi nel tuo profilo.';return ccUI()}cc={...cc,u,ms:[],m:'',by:{},msg:'',ed:false,at:0,note:''};try{localStorage.setItem(CUKEY,u)}catch{}ccLoad()};
 $('gm-cc').onchange=e=>{if(e.target.id==='ccm'){const m=e.target.value;ccRun(()=>ccMonth(m))}};
 // Provenienza di una partita: dal suo identificativo. Le partite online giocate qui sono di Lichess.
 const SRC={cc:'chess.com',li:'Lichess',pg:'PGN',bot:'Bot'};let gSrc='';
@@ -1926,6 +1937,7 @@ function errHtml(){const A=eAll(),D=A.filter(x=>x.due),q=eQueue().length,ok=A.fi
   h+=SC?`<section><div id="esp"><p class="zp" role="status" style="margin:0 0 10px"></p><div class="wt"><i></i></div></div><button class="zi" data-stop>Ferma</button></section>`
     :q?`<section><p class="zp" style="margin:0">${q===1?'Una partita':q+' partite'} da analizzare. Il motore gira su questo dispositivo: di solito meno di 15 secondi a partita.</p><button class="${D.length?'zi':'big'}" data-scan${D.length?'':' style="margin-top:12px"'}>Analizza ${q===1?'la partita':q<=ELOT?`le ${q} partite`:`le ultime ${ELOT}`}</button></section>`:'';
   if(eErr)h+=`<p class="zp" role="alert">${esc(eErr)}</p>`;
+  if(CCLIVE&&cc.u&&cc.ms.length&&!SC)h+=`<section>${ccBtn()}</section>`;
   if(sc&&!A.length&&!SC)h+='<p class="zp">Nelle partite analizzate non ci sono errori decisivi.</p>';
   if(A.length){const ph=[0,0,0];for(const x of A)ph[ePh(x)]++;
     h+=`<section><table class="zt">${[['Da correggere',D.length],['Tornano nei prossimi giorni',wt],['Imparati',ok],['Partite analizzate',sc]].map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td><td></td></tr>`).join('')}</table><p class="zp">Un errore è imparato quando lo risolvi al primo colpo tre volte: subito, dopo 3 giorni e dopo altri 10.</p></section>
@@ -1936,11 +1948,13 @@ function eUI(){const n=eDue().length;for(const b of document.querySelectorAll('.
   if(!$('esd').open)return;for(const b of $('esv').children)b.setAttribute('aria-pressed',b.dataset.w===eView);const y=$('esl').scrollTop;$('esl').innerHTML=eView==='err'?errHtml():apeHtml();$('esl').scrollTop=y;eProg();if(!CCLIVE)siteFill()}
 // Finali: dal punto in cui restano pochi pezzi oltre ai pedoni.
 const FIN=new Map();function eFin(){for(const i in games){const d=games[i];if(!d.es?.length||FIN.has(i))continue;try{const f=table(d,{}).fens,k=f.findIndex(x=>(x.split(' ')[0].match(/[qrbn]/gi)||[]).reduce((s,c)=>s+Motore.VAL[c.toLowerCase()],0)<=26);FIN.set(i,k<0?999:k)}catch{FIN.set(i,999)}}}
-async function openEs(v){if(v)eView=v;eFree();eFin();if(!$('esd').open)dlg('esd');eUI();
-  if(CCLIVE&&cc.u&&!cc.busy){try{if(!cc.ms.length)await ccLoad();for(const m of cc.ms.slice(0,2))if(!cc.by[m]){const a=cc.m;await ccRun(()=>ccMonth(m));cc.m=a}}catch{}if(cc.msg)eErr=cc.msg;eUI()}
+async function openEs(v,fr){if(v)eView=v;eErr='';eFree();eFin();if(!$('esd').open)dlg('esd');eUI();
+  if(CCLIVE&&cc.u&&!cc.busy){try{if(!cc.ms.length)await ccLoad();else if(fr||ccOld()){const p=ccFresh();eUI();await p}for(const m of cc.ms.slice(0,2))if(!cc.by[m]){const a=cc.m;await ccRun(()=>ccMonth(m));cc.m=a}}catch{}if(cc.msg)eErr=cc.msg;eUI()}
   opScan()}
+// Tornando nell'app dopo una partita su chess.com, le liste aperte si aggiornano da sole.
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!ccOld())return;if($('esd').open)openEs(eView);else if($('gms').open&&gView==='cc')ccFresh()});
 $('esd').onclick=e=>{const b=e.target.closest('button'),d=b?.dataset;if(e.target===$('esd')||b?.hasAttribute('data-x'))return $('esd').close();if(!b)return;
-  if(d.w&&b.parentNode.id==='esv'){$('esl').scrollTop=0;return openEs(d.w)}if(d.w){gView=d.w;return openGames()}if('go'in d)return eNext();if('scan'in d)return eScan();if('stop'in d){if(SC)SC.stop=true;b.disabled=true;b.textContent='Mi fermo…';return}
+  if(d.w&&b.parentNode.id==='esv'){$('esl').scrollTop=0;return openEs(d.w)}if(d.w){gView=d.w;return openGames()}if('ccr'in d)return openEs(eView,true);if('go'in d)return eNext();if('scan'in d)return eScan();if('stop'in d){if(SC)SC.stop=true;b.disabled=true;b.textContent='Mi fermo…';return}
   if(d.k)return eNext(d.k);if(b.id==='eso'){eN+=40;return eUI()}if(d.o){$('esd').close();start(d.o,'learn')}};
 for(const b of document.querySelectorAll('.esb'))b.addEventListener('click',e=>{e.stopPropagation();openEs(eDue().length||eView==='err'?'err':eView)});
 eState();eFin();
